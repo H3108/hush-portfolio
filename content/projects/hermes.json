@@ -1,0 +1,63 @@
+{
+  "id": "hermes",
+  "visibility": "published",
+  "order": 60,
+  "featured": {
+    "group": "agent",
+    "order": 20
+  },
+  "name": "Hermes",
+  "alias": "Agent 运维体系",
+  "category": "agent",
+  "format": "engineering",
+  "release": "restricted",
+  "status": "内部系统",
+  "tagline": "用 Agent Skills 管理线上服务的日常运维。",
+  "description": "个人服务的 Agent 运维体系，积累了 70+ 个 Skills，覆盖周期性任务、DevOps 工作流、异地备份与故障监控。",
+  "overview": [
+    "维护多个持续运行的服务需要处理大量重复任务。我将日常运维流程整理为可复用的 Agent Skills，并结合定时任务、备份和看门狗机制开展日常维护。"
+  ],
+  "role": "Agent 工程 · 自动化运维",
+  "tags": [
+    "70+ Skills",
+    "DevOps",
+    "容灾"
+  ],
+  "related": [
+    "steward",
+    "ai-os"
+  ],
+  "architecture": {
+    "title": "Agent 运维能力",
+    "description": "根据已有项目介绍整理的能力关系，覆盖日常任务、DevOps、备份和故障监控。",
+    "components": true,
+    "steps": [
+      [
+        "70+ Skills",
+        "整理可复用的运维操作与技能。"
+      ],
+      [
+        "周期性任务",
+        "组织重复检查及定时运维操作。"
+      ],
+      [
+        "DevOps",
+        "将日常服务维护纳入自动化工作流。"
+      ],
+      [
+        "备份与监控",
+        "结合异地备份和故障看门狗开展维护。"
+      ]
+    ]
+  },
+  "highlights": [
+    [
+      "任务复用",
+      "把重复性操作整理为 Skills，并在相应的定时任务中使用。"
+    ],
+    [
+      "DevOps 与容灾",
+      "通过运维自动化、跨机备份和故障看门狗，减少长期手动维护所需的工作。"
+    ]
+  ]
+}

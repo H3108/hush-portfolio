@@ -1,0 +1,57 @@
+{
+  "id": "xingwen",
+  "visibility": "published",
+  "order": 20,
+  "featured": {
+    "group": "product",
+    "order": 20
+  },
+  "name": "行文",
+  "alias": "xingwen",
+  "category": "product",
+  "format": "web",
+  "release": "public",
+  "status": "线上产品",
+  "tagline": "从 Markdown 原稿到微信公众号排版。",
+  "description": "为微信公众号创作者开发的在线排版工具，支持 Markdown / TXT 导入、实时预览、样式定制及一键复制到公众号。",
+  "overview": [
+    "公众号长文常包含多级标题、列表、图片、引用、表格和代码块。行文将原稿编辑与公众号预览并排展示，让作者在发布前直接检查阅读效果，并用统一的样式控制整篇文章。",
+    "我围绕内容导入、排版调整、自动保存和复制发布这条工作流设计界面，减少反复在编辑器与公众号后台之间调整格式的时间。"
+  ],
+  "role": "产品开发 · 编辑器交互",
+  "tags": [
+    "Markdown",
+    "编辑器",
+    "公众号排版"
+  ],
+  "tone": "green",
+  "homepage": "https://xingwen.hush7.online",
+  "screenshots": [
+    {
+      "file": "xingwen.webp",
+      "caption": "编辑器与公众号预览"
+    },
+    {
+      "file": "xingwen-palette.webp",
+      "caption": "配色实验室"
+    },
+    {
+      "file": "xingwen-preview.webp",
+      "caption": "专注预览模式"
+    }
+  ],
+  "highlights": [
+    [
+      "编辑与预览",
+      "在同一工作区编辑 Markdown / TXT，实时查看转换后的公众号内容。"
+    ],
+    [
+      "版式系统",
+      "支持字体、字号、行距、颜色与章节样式调整，统一处理列表、代码块等复杂结构。"
+    ],
+    [
+      "发布流程",
+      "支持文章文件导入、自动保存、专注预览及复制到公众号。"
+    ]
+  ]
+}

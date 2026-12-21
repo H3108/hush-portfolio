@@ -1,0 +1,27 @@
+{
+  "id": "agent-evolution",
+  "visibility": "published",
+  "order": 150,
+  "name": "Agent Evolution Bootstrap",
+  "alias": "Agent 项目执行管理 Skill",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "代码公开",
+  "tagline": "让 Agent 在持续开发中积累可复用的经验。",
+  "description": "AI Agent 工作区初始化与项目执行流程 Skill，组织项目规则、历史经验、任务规划、结果验证和复盘记录。",
+  "role": "Agent Skill 设计 · 开发工作流",
+  "tags": [
+    "Agent Skills",
+    "AI Coding",
+    "任务验证"
+  ],
+  "repository": "https://github.com/H3108/agent-evolution-bootstrap",
+  "updated": "2026-08-03",
+  "highlights": [
+    [
+      "持续迭代流程",
+      "提供项目规则、历史经验、任务验证和复盘模板，支持在不同工作区复用经验。"
+    ]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ai-os",
+  "visibility": "published",
+  "order": 50,
+  "name": "Hush AI OS",
+  "alias": "Agent 底座",
+  "category": "agent",
+  "format": "engineering",
+  "release": "restricted",
+  "status": "内部系统",
+  "tagline": "支撑内部 Agent、工具接入与研究任务。",
+  "description": "为个人 AI 服务构建的内部基础设施，整合 Agent 服务、研究服务、工具中心和研究任务 API，供不同业务调用。",
+  "role": "架构设计 · 后端开发 · 运维",
+  "tags": [
+    "Agent",
+    "工具编排",
+    "后端"
+  ],
+  "architecture": {
+    "title": "主要系统组件",
+    "description": "根据已有项目介绍整理的内部服务组成。",
+    "components": true,
+    "steps": [
+      [
+        "Agents",
+        "Agent 服务与运行能力。"
+      ],
+      [
+        "Research",
+        "研究服务。"
+      ],
+      [
+        "Tools Hub",
+        "工具能力接入与组织。"
+      ],
+      [
+        "Task API",
+        "研究任务调用入口。"
+      ]
+    ]
+  },
+  "highlights": [
+    [
+      "服务组织",
+      "以 agents 和 research 承载 Agent 与研究服务，减少不同内部项目各自维护基础能力的重复工作。"
+    ],
+    [
+      "工具与任务接口",
+      "通过 tools-hub 组织工具能力，利用研究任务 API 为其他内部服务提供调用入口。"
+    ]
+  ]
+}

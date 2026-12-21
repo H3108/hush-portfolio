@@ -1,0 +1,25 @@
+{
+  "id": "reverse",
+  "visibility": "published",
+  "order": 220,
+  "name": "逆向前哨",
+  "alias": "网页逆向研究",
+  "category": "research",
+  "format": "engineering",
+  "release": "restricted",
+  "status": "内部研究",
+  "tagline": "记录 Web 接口、认证与数据交互机制。",
+  "description": "Web 技术研究归档，整理网页与接口的交互方式、数据结构、认证流程及相关研究笔记。",
+  "role": "技术研究 · 归档",
+  "tags": [
+    "Web",
+    "API",
+    "研究"
+  ],
+  "highlights": [
+    [
+      "技术研究",
+      "围绕网页接口、认证与数据交互行为积累研究记录和分析方法。"
+    ]
+  ]
+}

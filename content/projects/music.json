@@ -1,0 +1,57 @@
+{
+  "id": "music",
+  "visibility": "published",
+  "order": 10,
+  "featured": {
+    "group": "product",
+    "order": 10
+  },
+  "name": "AI Music Studio",
+  "alias": "AI 音乐站",
+  "category": "product",
+  "format": "web",
+  "release": "public",
+  "status": "线上产品",
+  "tagline": "把灵感、歌词与编曲变成完整的 AI 歌曲。",
+  "description": "在线 AI 音乐创作产品，集成歌词写作、曲风与人声定制、歌曲生成、仿写和扩写功能。",
+  "overview": [
+    "创作者可以从一句描述进入音乐生成流程，也可以先打磨歌词，为歌曲设置风格、人声、乐器和情绪。界面将复杂的音乐生成参数组织为可选择的内容，方便没有编曲经验的人尝试完整的歌曲创作。",
+    "我负责产品的前后端实现及上线维护，将不同的生成入口整合到同一套工作台，覆盖从构思到歌曲生成、案例浏览与作品管理的使用过程。"
+  ],
+  "role": "独立开发 · 前后端 · 产品交付",
+  "tags": [
+    "AI 创作",
+    "生成式 AI",
+    "全栈开发"
+  ],
+  "tone": "purple",
+  "homepage": "https://music.hush7.online",
+  "screenshots": [
+    {
+      "file": "music.webp",
+      "caption": "灵感创作工作台"
+    },
+    {
+      "file": "music-lyrics.webp",
+      "caption": "AI 歌词工房"
+    },
+    {
+      "file": "music-cases.webp",
+      "caption": "官方案例与试听"
+    }
+  ],
+  "highlights": [
+    [
+      "多种创作方式",
+      "支持从灵感或模板开始创作，也提供歌词工房、参考仿写和歌曲扩写等独立入口。"
+    ],
+    [
+      "音乐生成交互",
+      "把曲风、人声、情绪、乐器、BPM 及其他参数放入可视化创作界面，并提供生成提示词预览。"
+    ],
+    [
+      "完整产品交付",
+      "负责前后端开发、模型能力整合、用户界面与线上服务维护，用户可直接在浏览器中使用。"
+    ]
+  ]
+}

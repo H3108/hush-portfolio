@@ -1,0 +1,25 @@
+{
+  "id": "qlib",
+  "visibility": "published",
+  "order": 200,
+  "name": "Qlib / Strategy Cards",
+  "alias": "量化底座与策略卡片",
+  "category": "research",
+  "format": "engineering",
+  "release": "unconfirmed",
+  "status": "研究项目",
+  "tagline": "围绕 Qlib 开展量化研究与策略归档。",
+  "description": "基于 Qlib 的研究环境与策略卡片集合，整理量化研究所需的工具、策略思路和参考资料。",
+  "role": "研究 · 资料整理",
+  "tags": [
+    "Qlib",
+    "量化",
+    "策略"
+  ],
+  "highlights": [
+    [
+      "研究基础",
+      "在 Qlib 的基础上开展研究探索，并用策略卡片沉淀可复用的研究资料。"
+    ]
+  ]
+}

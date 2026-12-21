@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hush · 作品集管理</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="/" class="logo">hush<span>.</span></a><span class="brand-caption">作品集管理</span></div>
+    <div class="top-actions"><a class="button secondary" href="http://127.0.0.1:4173/" target="_blank" rel="noopener">查看网站 ↗</a><button class="button secondary" id="build-button">重新构建</button><button class="button dark" id="export-button">导出部署包</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-heading"><h1>项目库</h1><button class="button dark compact" id="new-project">＋ 新项目</button></div>
+      <div class="summary"><div><strong id="published-count">—</strong><span>已展示</span></div><div><strong id="draft-count">—</strong><span>草稿</span></div></div>
+      <div class="import-buttons"><button id="github-import" class="button secondary">导入 GitHub</button><button id="local-import" class="button secondary">导入本地项目</button></div>
+      <input type="search" id="search" class="search" placeholder="搜索项目名称或技术" aria-label="搜索项目">
+      <div class="list-filters" role="group" aria-label="项目状态"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="published" aria-pressed="false">已展示</button><button data-filter="draft" aria-pressed="false">草稿</button></div>
+      <nav id="project-list" class="project-list" aria-label="项目列表"></nav>
+    </aside>
+    <section class="editor" id="editor" hidden>
+      <div class="editor-top"><div><div id="editor-meta" class="editor-meta"></div><h2 id="editor-title">项目资料</h2></div><div class="editor-actions"><button class="button secondary" id="save-button">保存资料</button><button class="button dark" id="publish-button">展示项目</button></div></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <form id="project-form" class="form" autocomplete="off">
+        <section class="panel"><div class="panel-heading"><h3>基本信息</h3><span>网站列表与详情页</span></div>
+          <div class="fields">
+            <label>项目名称<input name="name" required></label><label>别名或中文名<input name="alias"></label>
+            <label>作品形态<select name="format"></select></label><label>项目领域<select name="category"></select></label>
+            <label>发布状态<select name="release"></select></label><label>自定义状态<input name="status" placeholder="例：线上工具"></label>
+            <label class="full">一句话定位<input name="tagline" placeholder="项目最重要的用途"></label>
+            <label class="full">项目简介<textarea name="description" rows="3" placeholder="这个项目解决了什么问题？"></textarea></label>
+            <label>个人职责<input name="role" placeholder="例：产品设计 · 全栈开发"></label><label>技术标签<input name="tags" placeholder="React, Python, SQLite"></label>
+            <label>网站地址<input name="homepage" type="url" placeholder="https://..."></label><label>GitHub 仓库<input name="repository" type="url" placeholder="https://github.com/..."></label>
+            <label>最近更新<input name="updated" type="date"></label><label>目录排序<input name="order" type="number" placeholder="数值较小的项目优先"></label>
+            <label>首页精选分组<select name="featuredGroup"></select></label><label>精选排序<input name="featuredOrder" type="number" placeholder="例如 10"></label>
+          </div>
+        </section>
+        <section class="panel"><div class="panel-heading"><h3>展示素材</h3><span>截图、架构图、小程序码及录屏</span></div>
+          <div class="upload-bar"><label class="upload-purpose">上传为<select id="asset-purpose"><option value="screenshot">项目截图</option><option value="qr">小程序码</option><option value="video">功能录屏</option><option value="poster">视频封面</option><option value="architecture">架构图</option><option value="architecture-gallery">补充架构图</option><option value="asset">仅上传素材</option></select></label><label class="button secondary file-button">＋ 选择文件<input id="asset-upload" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.avif,.mp4,.webm"></label></div>
+          <div id="screenshot-list" class="screenshot-list"></div>
+          <div class="fields media-fields">
+            <label>小程序码文件<select name="qr"></select></label><label>小程序搜索名<input name="searchName"></label>
+            <label>功能录屏<select name="video"></select></label><label>录屏封面<select name="poster"></select></label>
+          </div>
+          <details class="asset-library"><summary>素材目录 <span id="asset-count"></span></summary><div class="asset-list" id="asset-list"></div></details>
+        </section>
+        <section class="panel"><div class="panel-heading"><h3>项目详情</h3><span>完整介绍和个人贡献</span></div><div class="fields"><label class="full">详细介绍<textarea name="overview" rows="7" placeholder="每段之间留一空行"></textarea></label></div><div class="highlight-heading"><h4>项目亮点</h4><button class="button secondary compact" type="button" id="add-highlight">＋ 新增亮点</button></div><div class="highlight-list" id="highlight-list"></div></section>
+        <details class="panel advanced-panel"><summary><span>高级配置</span><small>架构说明、项目关联、商店链接等</small></summary><label class="json-label">其他项目配置<textarea id="advanced" rows="12" spellcheck="false" placeholder="{}"></textarea></label></details>
+      </form>
+    </section>
+    <section class="empty-editor" id="empty-editor"><h2>选择一个项目开始编辑</h2><p>也可以新建草稿或从 GitHub、本地目录导入项目。</p></section>
+  </main>
+  <dialog id="new-dialog" class="dialog"><form id="new-form"><div class="dialog-heading"><h2>新建项目</h2><button class="close" type="button" data-close="new-dialog" aria-label="关闭">×</button></div><div class="fields"><label class="full">项目 ID<input name="id" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="my-ai-app"></label><label class="full">项目名称<input name="name" required></label><label>作品形态<select name="format"></select></label><label>项目领域<select name="category"></select></label></div><div class="dialog-actions"><button type="button" class="button secondary" data-close="new-dialog">取消</button><button class="button dark" type="submit">创建草稿</button></div><p class="dialog-error" id="new-error" role="status"></p></form></dialog>
+  <dialog id="import-dialog" class="dialog wide"><div class="dialog-heading"><div><h2>批量导入项目</h2><p>先选择需要收录的项目，再编辑草稿。</p></div><button class="close" data-close="import-dialog" aria-label="关闭">×</button></div><div class="import-tabs"><button data-import-tab="github" aria-pressed="true">GitHub 仓库</button><button data-import-tab="local" aria-pressed="false">本机目录</button><button data-import-tab="manifest" aria-pressed="false">Mac 项目清单</button></div><div id="github-pane" class="import-pane"><p>读取个人公开仓库，匹配 AI 相关的新项目。</p><button id="fetch-github" class="button dark">扫描 GitHub</button></div><div id="local-pane" class="import-pane" hidden><label>项目根目录<input id="local-directory" placeholder="E:\github 或 /Users/你的用户名/github"></label><button id="scan-local" class="button dark">扫描目录</button></div><div id="manifest-pane" class="import-pane" hidden><p>在 Mac 上运行扫描脚本后，导入生成的 JSON 清单。</p><label class="button secondary file-button">选择项目清单<input id="manifest-file" type="file" accept=".json,application/json"></label></div><div class="candidate-head" id="candidate-head" hidden><span id="candidate-count"></span><button id="select-all" class="button secondary compact">全部选择</button></div><div id="candidates" class="candidates"></div><div class="dialog-actions"><button type="button" class="button secondary" data-close="import-dialog">关闭</button><button id="import-selected" class="button dark" disabled>导入选中项目</button></div><p class="dialog-error" id="import-result" role="status"></p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

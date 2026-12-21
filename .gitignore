@@ -1,0 +1,15 @@
+# Local preview and work files
+/public-repo/
+/.public-repo-*/
+/index.html
+/projects.html
+/contact.html
+/work/
+/node_modules/
+/projects.json
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

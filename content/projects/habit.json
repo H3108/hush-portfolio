@@ -1,0 +1,23 @@
+{
+  "id": "habit",
+  "visibility": "published",
+  "order": 180,
+  "name": "日拱习惯工作台",
+  "alias": "微信小程序",
+  "category": "product",
+  "format": "miniapp",
+  "release": "unconfirmed",
+  "tagline": "随手记录每日习惯与完成情况。",
+  "description": "个人习惯管理微信小程序，围绕日常习惯记录与打卡设计，方便在微信内完成每日记录。",
+  "role": "小程序开发",
+  "tags": [
+    "微信小程序",
+    "习惯管理"
+  ],
+  "highlights": [
+    [
+      "移动端体验",
+      "围绕个人习惯记录和每日打卡组织小程序界面与使用流程。"
+    ]
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "models",
+  "visibility": "published",
+  "order": 30,
+  "featured": {
+    "group": "infrastructure",
+    "order": 10
+  },
+  "name": "AI Model Explorer",
+  "alias": "AI 模型浏览器",
+  "category": "product",
+  "format": "web",
+  "release": "public",
+  "status": "线上产品",
+  "tagline": "按任务、预算和能力选择合适的 AI 模型。",
+  "description": "面向开发者与产品人员的模型选型助手，统一整理百余个模型的能力、上下文、价格和 API 接入信息，支持任务匹配与多模型对比。",
+  "overview": [
+    "不同厂商的模型命名、能力描述和计价方式各不相同。AI Model Explorer 将这些分散的信息组织成统一数据结构，用户可以按想完成的任务、预算及质量或速度偏好获取带评分与理由的模型推荐。",
+    "应用使用原生 HTML、CSS 和 JavaScript 构建，无需后端或账号。模型目录以结构化 JSON 管理，记录来源地址和核对日期，并通过独立的数据同步管道校验、更新数据和发现候选模型。"
+  ],
+  "role": "产品设计 · 前端开发 · 数据治理",
+  "tags": [
+    "JavaScript",
+    "模型选型",
+    "JSON Registry",
+    "数据同步"
+  ],
+  "tone": "blue",
+  "homepage": "https://models.hush7.online",
+  "repository": "https://github.com/H3108/ai-model-explorer",
+  "screenshots": [
+    {
+      "file": "models.webp",
+      "caption": "模型选型首页"
+    },
+    {
+      "file": "models-browse.webp",
+      "caption": "多维能力筛选"
+    },
+    {
+      "file": "models-providers.webp",
+      "caption": "厂商与模型地图"
+    }
+  ],
+  "updated": "2026-12-14",
+  "related": [
+    "model-sync",
+    "benchmark"
+  ],
+  "architecture": {
+    "title": "模型选型与数据架构",
+    "description": "将模型事实数据、任务配置和推荐逻辑组织为可独立维护的静态应用。",
+    "steps": [
+      [
+        "模型数据",
+        "统一 JSON Registry，记录能力、价格、来源与核对日期。"
+      ],
+      [
+        "任务与偏好",
+        "输入任务、预算、质量和速度偏好。"
+      ],
+      [
+        "适配评分",
+        "根据任务权重匹配模型并生成推荐理由。"
+      ],
+      [
+        "浏览与比较",
+        "原生前端展示模型详情、推荐及多模型对比。"
+      ]
+    ],
+    "source": [
+      "仓库功能与数据说明",
+      "https://github.com/H3108/ai-model-explorer#readme"
+    ]
+  },
+  "highlights": [
+    [
+      "任务匹配",
+      "按任务类型、预算、速度和质量偏好进行加权匹配，展示适配评分及推荐理由。"
+    ],
+    [
+      "模型知识库",
+      "支持能力筛选、厂商地图、模型详情、命名解释和最多 6 个型号并排比较。"
+    ],
+    [
+      "数据与前端架构",
+      "统一 JSON 字段、记录信息来源，借助 Schema 校验与 GitHub Actions 维护数据。前端通过 localStorage 保存收藏和搜索偏好。"
+    ]
+  ]
+}

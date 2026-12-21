@@ -1,0 +1,94 @@
+{
+  "site": {
+    "name": "hush",
+    "email": "jackie3108@126.com",
+    "github": "https://github.com/H3108",
+    "location": "广州",
+    "stats": [
+      [
+        "8",
+        "线上服务"
+      ],
+      [
+        "70+",
+        "Agent Skills"
+      ]
+    ]
+  },
+  "categories": [
+    {
+      "id": "product",
+      "name": "产品与应用"
+    },
+    {
+      "id": "agent",
+      "name": "AI 与 Agent 工程"
+    },
+    {
+      "id": "research",
+      "name": "数据与研究"
+    }
+  ],
+  "formats": [
+    {
+      "id": "web",
+      "name": "Web 网站",
+      "description": "浏览器中的产品、工具与控制台"
+    },
+    {
+      "id": "miniapp",
+      "name": "微信小程序",
+      "description": "微信内的轻量应用"
+    },
+    {
+      "id": "app",
+      "name": "移动 App",
+      "description": "iOS / Android 应用"
+    },
+    {
+      "id": "desktop",
+      "name": "桌面应用",
+      "description": "macOS / Windows / Linux 应用"
+    },
+    {
+      "id": "engineering",
+      "name": "系统与研究",
+      "description": "Agent、基础设施、开发工具与技术研究"
+    }
+  ],
+  "releases": [
+    {
+      "id": "public",
+      "name": "已公开"
+    },
+    {
+      "id": "unpublished",
+      "name": "未发布"
+    },
+    {
+      "id": "restricted",
+      "name": "受限或内部"
+    },
+    {
+      "id": "unconfirmed",
+      "name": "发布信息待补充"
+    }
+  ],
+  "showcaseGroups": [
+    {
+      "id": "product",
+      "name": "AI 产品开发",
+      "description": "面向用户的应用与实际使用体验。"
+    },
+    {
+      "id": "agent",
+      "name": "Agent 工程",
+      "description": "本地调度、运维自动化与 AI Coding 工程流程。"
+    },
+    {
+      "id": "infrastructure",
+      "name": "AI 基础设施",
+      "description": "模型选型、评测与数据治理。"
+    }
+  ]
+}

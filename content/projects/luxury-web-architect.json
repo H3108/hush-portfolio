@@ -1,0 +1,33 @@
+{
+  "id": "luxury-web-architect",
+  "visibility": "published",
+  "order": 120,
+  "name": "Luxury Web Architect",
+  "alias": "高端品牌网站设计工作台",
+  "category": "product",
+  "format": "web",
+  "release": "public",
+  "status": "代码公开",
+  "tagline": "从品牌策略生成可预览的网页设计方案。",
+  "description": "结合品牌策略、设计系统、页面蓝图与 Gemini 辅助优化的 Web 设计实验项目，提供多个高端品牌情境的交互式效果预览。",
+  "role": "前端设计实验 · AI 辅助设计",
+  "tags": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Gemini",
+    "Design Tokens"
+  ],
+  "repository": "https://github.com/H3108/luxury-web-architect",
+  "updated": "2026-08-06",
+  "highlights": [
+    [
+      "设计工作台",
+      "使用品牌主题预设、策略编辑和设计变量检查器组织网页设计。"
+    ],
+    [
+      "效果预览与优化",
+      "将设计策略转化为交互式旗舰页面，并提供提示词蓝图和 Gemini 辅助优化入口。"
+    ]
+  ]
+}

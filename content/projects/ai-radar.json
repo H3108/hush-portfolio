@@ -1,0 +1,72 @@
+{
+  "id": "ai-radar",
+  "visibility": "published",
+  "order": 100,
+  "name": "Hush AI Radar",
+  "alias": "AI 行业情报雷达",
+  "category": "research",
+  "format": "web",
+  "release": "public",
+  "status": "研究项目 · 代码公开",
+  "tagline": "把分散的 AI 行业信息整理成可追踪的情报。",
+  "description": "AI 行业情报与研究工作台，定时采集精选 RSS 来源，使用 Gemini 做双语摘要、影响力评分、语义聚类和周期简报，并提供 Agent API。",
+  "overview": [
+    "为了持续跟踪模型发布、前沿论文与行业动态，Hush AI Radar 将 RSS 采集、LLM 分析、事件聚合与情报展示连接成一条自动化处理链路。它定期获取公开来源的信号，生成中英文标题和摘要，并记录影响力、置信度与标签。",
+    "系统通过 Gemini Embedding 计算语义相似度，将同一事件的不同报道聚合，降低重复信息对阅读的干扰。低置信度信号进入人工审核队列，经过整理的情报可供网页仪表盘、周期简报与 AI Agent 读取。"
+  ],
+  "role": "全栈开发 · 数据管道 · LLM 应用",
+  "tags": [
+    "React",
+    "TypeScript",
+    "Express",
+    "Gemini",
+    "Embedding",
+    "SQLite"
+  ],
+  "repository": "https://github.com/H3108/Hush_AI_Radar",
+  "updated": "2026-08-15",
+  "architecture": {
+    "title": "AI 情报处理流程",
+    "description": "将公开信息源转化为可阅读、可检索和可供 Agent 消费的行业情报。",
+    "steps": [
+      [
+        "RSS 采集",
+        "定期巡检精选公开来源。"
+      ],
+      [
+        "LLM 分析",
+        "生成双语摘要、影响力评分与置信度。"
+      ],
+      [
+        "聚类与审核",
+        "通过 Embedding 进行语义聚合，低置信度内容进入审核。"
+      ],
+      [
+        "情报交付",
+        "仪表盘、智能简报、只读 Agent API 与 RSS。"
+      ]
+    ],
+    "source": [
+      "项目技术架构",
+      "https://github.com/H3108/Hush_AI_Radar#readme"
+    ]
+  },
+  "highlights": [
+    [
+      "定时采集与分析",
+      "接入精选 RSS 源，按 15 分钟周期巡检，通过 Gemini 生成双语摘要、影响力评分与标签。"
+    ],
+    [
+      "语义聚类与审核",
+      "利用 Embedding 相似度聚合重复主题，将低置信度内容提交人工审核。"
+    ],
+    [
+      "情报交付",
+      "提供仪表盘、跨信号搜索、日报/周报/月报，以及面向其他 Agent 的只读 API 与 RSS 输出。"
+    ],
+    [
+      "运行监控",
+      "记录数据源健康、模型调用量及处理日志，提供管理员控制台和健康检查接口。"
+    ]
+  ]
+}

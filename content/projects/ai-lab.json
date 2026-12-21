@@ -1,0 +1,30 @@
+{
+  "id": "ai-lab",
+  "visibility": "published",
+  "order": 90,
+  "name": "Hush AI Lab",
+  "alias": "AITest 实验室",
+  "category": "research",
+  "format": "web",
+  "release": "public",
+  "status": "线上工具",
+  "tagline": "集中整理模型训练与生成式 AI 实验。",
+  "description": "个人 AI 研究工作台，归集模型训练、图像与视频生成、模型测试、资料与研究报告，保留不同实验的过程和产出。",
+  "role": "实验开发 · 研究归档",
+  "tags": [
+    "模型训练",
+    "多模态",
+    "研究"
+  ],
+  "homepage": "https://test.hush7.online",
+  "highlights": [
+    [
+      "实验工作区",
+      "按模型训练、图文生成、视频生成及资源等方向组织实验。"
+    ],
+    [
+      "研究记录",
+      "集中管理模型测试、文件、报告和任务进度，方便持续迭代与复查。"
+    ]
+  ]
+}

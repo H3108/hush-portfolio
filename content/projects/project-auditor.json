@@ -1,0 +1,27 @@
+{
+  "id": "project-auditor",
+  "visibility": "published",
+  "order": 140,
+  "name": "Project Auditor & Task Planner",
+  "alias": "项目审计与任务规划 Skill",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "代码公开",
+  "tagline": "把代码现状转化为有依据的开发计划。",
+  "description": "面向 AI Coding Agent 的工程审计 Skill，通过前后端、接口、数据库及架构检查梳理项目缺口，结合代码证据生成优先级和开发任务。",
+  "role": "Agent Skill 设计 · 软件工程流程",
+  "tags": [
+    "AI Coding",
+    "Agent Skills",
+    "工程审计"
+  ],
+  "repository": "https://github.com/H3108/project-auditor-task-planner",
+  "updated": "2026-08-03",
+  "highlights": [
+    [
+      "审计与任务规划",
+      "为 Agent 定义项目发现、全栈审计、证据整理、缺口分析与任务优先级的工作流程。"
+    ]
+  ]
+}

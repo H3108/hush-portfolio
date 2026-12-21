@@ -1,0 +1,26 @@
+{
+  "id": "sentinel",
+  "visibility": "published",
+  "order": 170,
+  "name": "量化前哨控制台",
+  "alias": "Sentinel",
+  "category": "product",
+  "format": "web",
+  "release": "restricted",
+  "status": "需授权访问",
+  "tagline": "在统一控制台管理量化研究与模拟盘。",
+  "description": "面向 A 股量化系统的管理后台，整合模拟盘运行、策略实验及治理等 35 个业务板块。",
+  "role": "前端开发 · 管理后台",
+  "tags": [
+    "量化",
+    "后台系统",
+    "前端"
+  ],
+  "homepage": "https://sentinel.hush7.online",
+  "highlights": [
+    [
+      "管理界面",
+      "负责量化后台的前端开发，集中呈现实验、模拟盘与治理相关模块。"
+    ]
+  ]
+}

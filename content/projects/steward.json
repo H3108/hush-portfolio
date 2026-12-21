@@ -1,0 +1,101 @@
+{
+  "id": "steward",
+  "visibility": "published",
+  "order": 70,
+  "featured": {
+    "group": "agent",
+    "order": 10
+  },
+  "name": "Steward",
+  "alias": "本地 Agent 值守台",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "开源项目",
+  "tagline": "让命令行 Agent 按规则接收任务，并在需要时等待人工决策。",
+  "description": "本地 Agent 任务调度与值守系统，支持事件驱动派活、一次性人工授权、跨规则并发预算及可回溯的任务状态。",
+  "overview": [
+    "随着 Claude Code、Codex 等命令行 Agent 参与越来越多的开发与运维任务，长期运行会带来资源占用、并发协调、授权有效期以及状态恢复等工程问题。Steward 在本机统一接收事件、判断任务是否可以执行，并在条件满足后交由命令行 Agent 运行。",
+    "系统采用 TypeScript 和 Node.js 24 内置 SQLite。核心决策使用确定性纯函数，任务状态由只追加的事实日志推导。决策、事实追加和状态投影在同一事务中提交，进程重启后可以重新从日志构建状态。",
+    "Agent 每轮执行完成后退出，遇到需要人工决策的任务时发送卡片，收到回答后继续原会话。重任务可以限制运行时间、共享整机并发预算，并要求逐轮授权。"
+  ],
+  "role": "架构设计 · Agent 调度 · 本地运行时",
+  "tags": [
+    "TypeScript",
+    "Node.js",
+    "SQLite",
+    "事件溯源",
+    "Agent Runtime"
+  ],
+  "repository": "https://github.com/H3108/steward",
+  "updated": "2026-11-10",
+  "related": [
+    "docops-agent",
+    "hermes"
+  ],
+  "architecture": {
+    "title": "事件驱动的本地 Agent 调度",
+    "description": "外部事件经过协议校验与确定性决策，在唯一派活入口接受时间窗、并发及授权检查。",
+    "figure": {
+      "file": "steward-architecture.webp",
+      "caption": "Steward 仓库中的原始总体架构图。",
+      "url": "https://github.com/H3108/steward/blob/main/docs/architecture.svg"
+    },
+    "gallery": [
+      {
+        "file": "steward-lifecycle.webp",
+        "caption": "事件进入与执行回路",
+        "url": "https://github.com/H3108/steward/blob/main/docs/DIAGRAMS.md"
+      },
+      {
+        "file": "steward-admission.webp",
+        "caption": "唯一派活点与任务准入",
+        "url": "https://github.com/H3108/steward/blob/main/docs/DIAGRAMS.md"
+      }
+    ],
+    "steps": [
+      [
+        "Protocol",
+        "校验事件字段，整理外部输入。"
+      ],
+      [
+        "Kernel",
+        "执行确定性决策，追加事实并更新状态投影。"
+      ],
+      [
+        "Admission",
+        "检查时间窗、整机并发预算与逐轮授权。"
+      ],
+      [
+        "Worker",
+        "领取任务并运行命令行 Agent，返回本轮回执。"
+      ],
+      [
+        "Fact log",
+        "记录任务结果，支持回放状态及恢复后续会话。"
+      ]
+    ],
+    "source": [
+      "Steward 准入闸口设计",
+      "https://github.com/H3108/steward/blob/main/docs/ADMISSION_GATE.md"
+    ]
+  },
+  "highlights": [
+    [
+      "任务准入",
+      "在唯一派活入口统一检查运行时间窗、共享并发预算和人工授权，授权在领取任务时消费。"
+    ],
+    [
+      "可恢复的任务状态",
+      "将状态变化记录到事实日志，事务化提交决策与投影，支持从完整日志回放任务状态。"
+    ],
+    [
+      "会话挂起与恢复",
+      "Agent 完成一轮即退出，待人工回答后再续接原会话，减少等待期间的进程占用。"
+    ],
+    [
+      "本地值守与扩展",
+      "提供只读值守页面、CLI 和可插拔的事件源、Agent 及通知通道，核心运行时使用 Node.js 内置能力。"
+    ]
+  ]
+}

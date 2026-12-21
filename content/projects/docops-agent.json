@@ -1,0 +1,75 @@
+{
+  "id": "docops-agent",
+  "visibility": "published",
+  "order": 130,
+  "featured": {
+    "group": "agent",
+    "order": 30
+  },
+  "name": "DocOps Agent",
+  "alias": "项目文档生命周期管理",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "代码公开",
+  "tagline": "将文档同步、审阅与归档纳入工程工作流。",
+  "description": "面向 AI Coding 工作流的项目文档管理工具，提供文档候选变更暂存、人工审阅、资产保护、清理归档与审计记录。",
+  "overview": [
+    "AI Agent 在长期维护项目时会不断生成和修改技术文档，容易形成过期内容、重复文件以及不可追溯的变更。DocOps Agent 为这一过程提供独立的 Python 运行时和命令流程，将候选文档、审阅结果、资产清单与审计情况进行统一管理。",
+    "已有项目首次接入时先扫描并进入安全模式。文档变更先暂存供审阅，归档或清理需要确认，系统通过保护规则和追加式审计日志记录相关操作。"
+  ],
+  "role": "Python 开发 · Agent 工程工作流",
+  "tags": [
+    "Python",
+    "AI Coding",
+    "DocOps",
+    "审计日志"
+  ],
+  "repository": "https://github.com/H3108/docops-agent",
+  "updated": "2026-08-03",
+  "related": [
+    "project-auditor",
+    "agent-evolution",
+    "steward"
+  ],
+  "architecture": {
+    "title": "文档变更与审阅流程",
+    "description": "通过独立的运行时组织文档生命周期，在关键节点进行策略检查与审阅。",
+    "steps": [
+      [
+        "项目接入",
+        "扫描已有资产，识别项目状态与保护范围。"
+      ],
+      [
+        "候选变更",
+        "同步文档内容，将待审变更暂存。"
+      ],
+      [
+        "人工审阅",
+        "检查内容和资产策略，确认变更。"
+      ],
+      [
+        "归档与审计",
+        "执行获准的归档或清理，记录追加式审计轨迹。"
+      ]
+    ],
+    "source": [
+      "DocOps 架构文档",
+      "https://github.com/H3108/docops-agent/blob/master/docs/architecture.md"
+    ]
+  },
+  "highlights": [
+    [
+      "项目接入与资产保护",
+      "扫描现有项目，识别文档资产与生命周期，保护已有内容。"
+    ],
+    [
+      "变更审阅与归档",
+      "提供文档同步、暂存、评审和确认后的归档流程。"
+    ],
+    [
+      "审计与策略",
+      "通过策略检查和追加式审计记录跟踪文档及结构变更。"
+    ]
+  ]
+}

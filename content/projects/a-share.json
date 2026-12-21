@@ -1,0 +1,25 @@
+{
+  "id": "a-share",
+  "visibility": "published",
+  "order": 190,
+  "name": "a-share-quant",
+  "alias": "A 股量化研究系统",
+  "category": "research",
+  "format": "engineering",
+  "release": "unconfirmed",
+  "status": "研究项目",
+  "tagline": "串联 A 股量化研究的数据与实验流程。",
+  "description": "个人 A 股量化研究系统，涵盖研究数据管道、策略实验和模拟盘，为持续探索量化策略建立基础。",
+  "role": "研究系统 · 数据管道",
+  "tags": [
+    "量化研究",
+    "数据管道",
+    "模拟盘"
+  ],
+  "highlights": [
+    [
+      "数据与策略研究",
+      "将数据处理、策略实验与模拟盘组织为相互衔接的研究流程。"
+    ]
+  ]
+}

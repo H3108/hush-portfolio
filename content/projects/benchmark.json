@@ -1,0 +1,100 @@
+{
+  "id": "benchmark",
+  "visibility": "published",
+  "order": 40,
+  "featured": {
+    "group": "infrastructure",
+    "order": 20
+  },
+  "name": "Benchmark Studio",
+  "alias": "LLM 模型评测工作台",
+  "category": "agent",
+  "format": "web",
+  "release": "public",
+  "status": "线上工具",
+  "tagline": "用真实请求和任务集评估大语言模型。",
+  "description": "多服务商 LLM 评测平台，采集首字延迟、生成吞吐量、响应时间及能力测试结果，提供评分、排行榜和面向具体任务的模型推荐。",
+  "overview": [
+    "选择大语言模型时，速度、真实任务表现和使用成本都需要考虑。Benchmark Studio 将模型登记、性能基准测试、能力评估及智能推荐连接为统一流程，帮助开发者基于可比较的数据选择模型。",
+    "后端使用 Python、FastAPI、SQLite 和 asyncio 组织并发评测与流式响应采集，前端使用 React 和 TypeScript 展示评测数据。系统对管理操作进行权限校验，同时提供免费模型白名单，以控制测试过程中的调用范围和成本。"
+  ],
+  "role": "全栈开发 · 评测工程 · 容器化部署",
+  "tags": [
+    "Python",
+    "FastAPI",
+    "React",
+    "TypeScript",
+    "SQLite",
+    "Docker"
+  ],
+  "tone": "slate",
+  "homepage": "https://benchmark.hush7.online",
+  "repository": "https://github.com/H3108/llm-model-benchmark-studio",
+  "screenshots": [
+    {
+      "file": "benchmark.webp",
+      "caption": "评测工作台首页"
+    },
+    {
+      "file": "benchmark-models.webp",
+      "caption": "模型库与测试入口"
+    },
+    {
+      "file": "benchmark-ranking.webp",
+      "caption": "模型排行榜"
+    }
+  ],
+  "updated": "2026-09-11",
+  "related": [
+    "models",
+    "model-sync"
+  ],
+  "architecture": {
+    "title": "模型评测工作流",
+    "description": "从供应商模型登记到可比较的真实评测数据与任务推荐。",
+    "figure": {
+      "file": "benchmark-architecture.webp",
+      "caption": "根据仓库 README 中的 Mermaid 架构图重新渲染。"
+    },
+    "steps": [
+      [
+        "Model Registry",
+        "同步模型元数据、ID 与免费白名单。"
+      ],
+      [
+        "Benchmark Engine",
+        "并发发起性能与能力测试，采集 TTFT、TPS、延迟及通过率。"
+      ],
+      [
+        "Score Engine",
+        "归一化指标，并根据任务配置计算综合评分。"
+      ],
+      [
+        "Intelligence & UI",
+        "输出推荐理由、报告和排行榜，呈现在 React 工作台。"
+      ]
+    ],
+    "source": [
+      "GitHub 系统架构",
+      "https://github.com/H3108/llm-model-benchmark-studio#readme"
+    ]
+  },
+  "highlights": [
+    [
+      "模型登记与调用",
+      "统一维护模型 ID、上下文长度及免费状态，接入 OpenRouter、SiliconFlow、Gemini、NVIDIA NIM 等服务商。"
+    ],
+    [
+      "性能与能力测试",
+      "通过异步测试流水线采集 TTFT、TPS 和总延迟，使用编程、推理、结构化输出等任务集验证模型表现。"
+    ],
+    [
+      "评分与推荐",
+      "将原始指标归一化，结合任务配置生成模型竞争力评分、推荐理由与分析报告。"
+    ],
+    [
+      "服务交付",
+      "采用前后端分离架构，提供公开评测结果和受权限控制的管理接口，使用 Docker Compose 部署。"
+    ]
+  ]
+}

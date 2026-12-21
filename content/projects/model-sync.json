@@ -1,0 +1,70 @@
+{
+  "id": "model-sync",
+  "visibility": "published",
+  "order": 210,
+  "name": "Model Explorer 同步管道",
+  "alias": "模型数据自动化",
+  "category": "research",
+  "format": "engineering",
+  "release": "public",
+  "status": "开源项目",
+  "tagline": "让模型目录的客观数据持续更新、可审核。",
+  "description": "面向 Model Explorer 的 13 家厂商数据采集与治理管道，通过定时同步、Schema 校验、差异分析和审核机制维护模型目录。",
+  "overview": [
+    "AI 模型的价格、上下文长度和服务状态变化频繁。同步管道通过 GitHub Actions 定时运行厂商采集器，使用结构化数据校验、差异报告和健康监控处理更新。",
+    "价格、上下文等符合规则的安全变动可自动合并，新增模型、疑似下架及异常差异交由人工审核。系统还通过 OpenRouter 与 LiteLLM 发现新增候选模型，为补录模型信息提供输入。"
+  ],
+  "role": "数据工程 · CI/CD · 数据治理",
+  "tags": [
+    "Node.js",
+    "GitHub Actions",
+    "JSON Schema",
+    "数据治理"
+  ],
+  "repository": "https://github.com/H3108/ai-model-explorer",
+  "updated": "2026-12-14",
+  "related": [
+    "models",
+    "benchmark"
+  ],
+  "architecture": {
+    "title": "模型数据自动更新管道",
+    "description": "每周定时同步，结合 Schema 校验、差异分类及审核流程维护模型目录。",
+    "steps": [
+      [
+        "13 家采集源",
+        "运行各厂商数据采集器并归一化客观字段。"
+      ],
+      [
+        "校验与差异",
+        "检查 Schema、生成差异报告与健康监控结果。"
+      ],
+      [
+        "变更治理",
+        "符合规则的变动自动合并，其余通过 PR 或 Issue 审核。"
+      ],
+      [
+        "目录与部署",
+        "更新模型目录，通过已配置的工作流部署站点。"
+      ]
+    ],
+    "source": [
+      "GitHub Actions 数据同步工作流",
+      "https://github.com/H3108/ai-model-explorer/blob/master/.github/workflows/data-sync.yml"
+    ]
+  },
+  "highlights": [
+    [
+      "多源采集",
+      "使用 13 家启用源的采集器归集模型数据，通过统一格式与 Schema 校验检查数据。"
+    ],
+    [
+      "差异与审核",
+      "对符合字段白名单与幅度限制的变动执行自动合并，其余变动通过 PR 和 Issue 进入审核。"
+    ],
+    [
+      "更新与监控",
+      "配置每周同步、候选模型发现、异常报告与部署工作流，减少模型目录的重复维护。"
+    ]
+  ]
+}

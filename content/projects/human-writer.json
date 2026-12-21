@@ -1,0 +1,27 @@
+{
+  "id": "human-writer",
+  "visibility": "published",
+  "order": 160,
+  "name": "Human Writer Agent",
+  "alias": "文本编辑 Agent Skill",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "代码公开",
+  "tagline": "在保留原意和作者风格的基础上改善文字表达。",
+  "description": "可复用的 Agent 文本编辑 Skill，识别重复、机械化和不自然的语言表达，通过小范围修改保持原文事实、语气和写作意图。",
+  "role": "Agent Skill 设计 · 文本编辑工作流",
+  "tags": [
+    "Agent Skills",
+    "AI Writing",
+    "文本编辑"
+  ],
+  "repository": "https://github.com/H3108/human-writer-agent",
+  "updated": "2026-08-05",
+  "highlights": [
+    [
+      "受控文本编辑",
+      "定义语言模式识别、原意保护、风格保留和最小修改的原则，适用于技术文档、邮件和文章。"
+    ]
+  ]
+}
