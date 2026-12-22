@@ -3,56 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>流程自动化案例 — Hush</title>
+<title>流程自动化交付案例 — Hush</title>
 <meta name="description" content="三条在生产环境零人工运行的自动化管线：模型数据、LLM 网关运维、量化定时链。">
 <style>
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fbfbfc;color:#14181f;margin:0;padding:56px 20px}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:40px;letter-spacing:-.02em;margin:0 0 10px}
-h1 .dot{color:#0b63e5}
-.sub{color:#5c6675;margin:0 0 40px;line-height:1.8;font-size:16px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:38px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.25}
+.sub{color:#5c6675;margin:0 0 32px;line-height:1.8}
 .eyebrow{letter-spacing:.18em;font-size:12px;color:#8a94a6;font-weight:600;margin:0 0 10px}
-.card{display:block;background:#fff;border:1px solid #e6e9ee;border-radius:20px;padding:28px;margin:0 0 18px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#0b63e5;box-shadow:0 8px 28px rgba(11,99,229,.08)}
-.tag{display:inline-block;font-size:12px;color:#0b63e5;background:#eaf2fe;border-radius:999px;padding:3px 12px;margin-bottom:12px;font-weight:600}
-.card h2{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
-.card p{color:#5c6675;line-height:1.75;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 28px}
+.metric{background:#fff;border:1px solid #e6e9ee;border-radius:18px;padding:22px;text-align:center}
+.metric strong{display:block;font-size:30px;letter-spacing:-.02em}
+.metric span{color:#5c6675;font-size:13px}
 .case{background:#fff;border:1px solid #e6e9ee;border-radius:20px;padding:32px;margin:0 0 20px}
 .case h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
-.flow{color:#0b63e5;font-size:14px;font-weight:600;margin:0 0 18px;line-height:1.9}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 20px}
+.step{background:#eaf2fe;color:#0b4fa8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.arr{color:#b6c0cf}
 .case p{color:#454f5e;line-height:1.85}
 .case b{color:#14181f}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
+.cell{background:#f7f9fc;border-radius:14px;padding:18px}
+.cell h3{font-size:14px;margin:0 0 8px;color:#0b63e5}
+.cell p{font-size:14px;margin:0;line-height:1.75}
+.shot{width:100%;border-radius:14px;border:1px solid #e6e9ee;margin-top:18px}
+.cap{color:#8a94a6;font-size:13px;text-align:center;margin:8px 0 0}
 .back{color:#0b63e5;text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<p><a class="back" href="/case/">← 方案与案例</a></p>
+<p><a class="back" href="/projects.html?format=case">← 方案与案例</a></p>
+<p class="eyebrow">AUTOMATION IN PRODUCTION</p>
 <h1>三条零人工运行的自动化管线</h1>
-<p class="sub">企业流程自动化的核心不是「能跑一次」，而是无人值守长期运行：有校验、有兜底、有告警。下面三条管线都在生产环境真实运行。</p>
+<p class="sub">流程自动化的难点不在「跑通一次」，而在无人值守长期运行：数据会脏、上游会挂、账号会被封。下面三条管线都在生产环境真实运行，每一条都有校验、兜底与告警。</p>
+
+<div class="metrics">
+<div class="metric"><strong>230+</strong><span>模型数据每日自动维护</span></div>
+<div class="metric"><strong>14</strong><span>LLM 渠道每日实测探活</span></div>
+<div class="metric"><strong>99.9997%</strong><span>量化行情数据覆盖率</span></div>
+<div class="metric"><strong>0</strong><span>日常人工操作</span></div>
+</div>
 
 <div class="case">
 <h2>案例一 · AI 模型数据管线</h2>
-<p class="flow">每日采集 13 家数据源 → Schema 校验 → 健康监控 → 新模型自动发现与登记 → AI 补录定性字段 → 自动部署上线</p>
-<p><b>原来：</b>人工维护 230+ 个模型的价格、上下文与能力信息，更新一次要数小时，且容易漏新模型。</p>
-<p><b>自动化后：</b>全程零人工。客观数据每日自动同步，新模型重复发现后自动登记进目录，定性字段每周由 AI 批量补录，推送即部署。</p>
-<p><b>兜底设计：</b>免费标注与核实日期保留人工确认，防止误标与刷日期；校验不过的数据不推送，宁可不上线也不上错数据。</p>
+<div class="flow"><span class="step">每日采集 13 家数据源</span><span class="arr">→</span><span class="step">Schema 校验</span><span class="arr">→</span><span class="step">健康监控</span><span class="arr">→</span><span class="step">新模型自动登记</span><span class="arr">→</span><span class="step">AI 补录定性字段</span><span class="arr">→</span><span class="step">自动部署</span></div>
+<div class="grid">
+<div class="cell"><h3>原来</h3><p>人工维护 230+ 个模型的价格、上下文与能力信息，更新一次数小时，新模型靠人肉发现，经常滞后数周。</p></div>
+<div class="cell"><h3>自动化后</h3><p>客观数据每日同步，新模型重复发现后自动登记进目录，中文名与能力评级每周 AI 批量补录，推送即部署上线。</p></div>
+<div class="cell"><h3>兜底设计</h3><p>免费标注与核实日期保留人工确认防误标；校验不过的数据不推送——宁可不上线，不上错数据。</p></div>
+</div>
 </div>
 
 <div class="case">
 <h2>案例二 · LLM 网关自动化运维</h2>
-<p class="flow">每日真实对话探活 → 死渠道自动禁用 → 模型目录自动同步 → 每周模型侦察评分 → fallback 链自动维护</p>
-<p><b>原来：</b>30+ 个模型渠道靠人工排查，哪个 key 过期、哪个上游封号，要等业务报错才发现。</p>
-<p><b>自动化后：</b>渠道健康每日实测（真实对话而非只查模型列表），失效渠道自动摘除；每周按实测评分自动重排备用模型顺序。</p>
-<p><b>真实事件：</b>主力上游账号被封当天，系统自动切换到备用渠道，业务无感知；人工只需事后处理申诉。</p>
+<div class="flow"><span class="step">每日真实对话探活</span><span class="arr">→</span><span class="step">死渠道自动禁用</span><span class="arr">→</span><span class="step">模型目录同步</span><span class="arr">→</span><span class="step">每周侦察评分</span><span class="arr">→</span><span class="step">fallback 自动重排</span></div>
+<div class="grid">
+<div class="cell"><h3>原来</h3><p>30+ 个模型渠道靠人工排查，key 过期、上游封号、余额耗尽，要等业务报错才发现。</p></div>
+<div class="cell"><h3>自动化后</h3><p>渠道健康每日用真实对话实测（只查模型列表会假阳性），失效渠道自动摘除，备用顺序按实测评分自动维护。</p></div>
+<div class="cell"><h3>真实事件</h3><p>主力上游账号被封当天，流量自动切到备用渠道，业务无感知；人工只需事后处理申诉。</p></div>
+</div>
 </div>
 
 <div class="case">
 <h2>案例三 · 量化研究定时链</h2>
-<p class="flow">行情数据更新 → 因子复核 → 模拟盘结算 → 健康检查 → 异常推送告警</p>
-<p><b>原来：</b>数据更新、策略复核、模拟盘结算是每日重复劳动，漏跑一次研究链就断一天。</p>
-<p><b>自动化后：</b>定时链全自动运行，console 只读观察净值、持仓与系统健康；新模块进生产必须通过实验验证，实盘闸门 fail-closed。</p>
-<p><b>兜底设计：</b>PIT 回归测试拦截未来数据偷看，因子错题本记录每次失效证据——自动化不等于放任，每一步都有验证。</p>
+<div class="flow"><span class="step">行情数据更新</span><span class="arr">→</span><span class="step">因子复核</span><span class="arr">→</span><span class="step">模拟盘结算</span><span class="arr">→</span><span class="step">健康检查</span><span class="arr">→</span><span class="step">异常告警</span></div>
+<div class="grid">
+<div class="cell"><h3>原来</h3><p>数据更新、策略复核、模拟盘结算是每日重复劳动，漏跑一次研究链就断一天。</p></div>
+<div class="cell"><h3>自动化后</h3><p>定时链全自动运行，1185 万行行情库持续更新，console 只读观察净值、持仓与系统健康。</p></div>
+<div class="cell"><h3>兜底设计</h3><p>PIT 回归测试拦截未来数据偷看，因子错题本记录失效证据，实盘闸门 fail-closed——自动化不等于放任。</p></div>
+</div>
+<img class="shot" src="/assets/projects/a-share/quant-admin.webp" alt="量化管理后台实拍">
+<p class="cap">量化前哨管理后台实拍：健康快照、待决事项与数据覆盖率一屏可见</p>
 </div>
 </div>
 </body>

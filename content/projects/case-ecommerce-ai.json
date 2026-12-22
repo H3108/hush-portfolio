@@ -1,0 +1,30 @@
+{
+  "id": "case-ecommerce-ai",
+  "visibility": "published",
+  "order": 22,
+  "name": "电商 AI 运营落地实施方案",
+  "alias": "行业方案",
+  "category": "product",
+  "format": "case",
+  "release": "public",
+  "status": "实施方案",
+  "tagline": "智能客服、内容生产、售后与运营数据助手的分阶段落地全案。",
+  "description": "面向电商商家的 AI 落地实施方案：场景优先级矩阵、四类核心场景设计、模型网关架构、PoC 到扩围的验收门槛与风险控制。",
+  "role": "方案设计 · 架构规划",
+  "tags": [
+    "行业方案",
+    "电商",
+    "智能客服",
+    "AI 落地"
+  ],
+  "tone": "orange",
+  "homepage": "https://hush7.online/case/ecommerce-ai",
+  "screenshots": [],
+  "updated": "2026-12-22",
+  "highlights": [
+    [
+      "分阶段落地",
+      "PoC 单店试点→扩围→深化，每阶段有量化验收门槛，不达标不扩围。"
+    ]
+  ]
+}
