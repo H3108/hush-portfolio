@@ -6,77 +6,145 @@
 <title>流程自动化交付案例 — Hush</title>
 <meta name="description" content="三条在生产环境零人工运行的自动化管线：模型数据、LLM 网关运维、量化定时链。">
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fbfbfc;color:#14181f;margin:0;padding:56px 20px}
-.wrap{max-width:920px;margin:0 auto}
-h1{font-size:38px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.25}
-.sub{color:#5c6675;margin:0 0 32px;line-height:1.8}
-.eyebrow{letter-spacing:.18em;font-size:12px;color:#8a94a6;font-weight:600;margin:0 0 10px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 28px}
-.metric{background:#fff;border:1px solid #e6e9ee;border-radius:18px;padding:22px;text-align:center}
-.metric strong{display:block;font-size:30px;letter-spacing:-.02em}
-.metric span{color:#5c6675;font-size:13px}
-.case{background:#fff;border:1px solid #e6e9ee;border-radius:20px;padding:32px;margin:0 0 20px}
-.case h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+:root{--blue:#0b63e5;--ink:#12161d;--mut:#5c6675;--line:#e6e9ee;--bg:#fbfbfc;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+.top{position:sticky;top:0;background:rgba(251,251,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.top-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap}
+.top b{color:var(--blue)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px}
+.top a:hover{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 20px 72px}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--blue);font-weight:700;margin:0 0 12px}
+h1{font-size:42px;letter-spacing:-.02em;line-height:1.22;margin:0 0 14px}
+h1 .hl{color:var(--blue)}
+.sub{color:var(--mut);line-height:1.85;font-size:16px;max-width:780px;margin:0 0 26px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.tag{background:#eaf2fe;color:#0b4fa8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 40px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.metric strong{display:block;font-size:30px;color:var(--blue);letter-spacing:-.02em}
+.metric span{color:var(--mut);font-size:13px;line-height:1.6}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin:0 0 22px}
+.sec h2{font-size:25px;margin:0 0 6px;letter-spacing:-.01em}
+.sec .lede{color:var(--mut);line-height:1.85;margin:0 0 20px}
+.sec p{color:#3d4654;line-height:1.85}
+.sec b{color:var(--ink)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 20px}
 .step{background:#eaf2fe;color:#0b4fa8;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 .arr{color:#b6c0cf}
-.case p{color:#454f5e;line-height:1.85}
-.case b{color:#14181f}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
-.cell{background:#f7f9fc;border-radius:14px;padding:18px}
-.cell h3{font-size:14px;margin:0 0 8px;color:#0b63e5}
-.cell p{font-size:14px;margin:0;line-height:1.75}
-.shot{width:100%;border-radius:14px;border:1px solid #e6e9ee;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{background:#f7f9fc;border-radius:16px;padding:20px}
+.cell h3{font-size:14px;margin:0 0 8px;color:var(--blue)}
+.cell p{font-size:14px;margin:0;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);color:#3d4654;line-height:1.6}
+th{color:var(--ink)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:18px}
 .cap{color:#8a94a6;font-size:13px;text-align:center;margin:8px 0 0}
-.back{color:#0b63e5;text-decoration:none;font-size:14px;font-weight:600}
-@media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+.sim{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sim-head{background:#12161d;color:#fff;padding:14px 20px;font-weight:700;display:flex;justify-content:space-between}
+.sim-body{padding:20px;background:#f7f9fc;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.9;min-height:190px;white-space:pre-wrap}
+.sim-btns{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line);background:#fff}
+.sim-btns button{border:1px solid var(--blue);color:#0b4fa8;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.sim-btns button:hover{background:#eaf2fe}
+.ok{color:#1e7a46}.bad{color:#c2255c}.warn{color:#9a6a00}
+.back{color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}h1{font-size:32px}}
 </style>
 </head>
 <body>
+<div class="top"><div class="top-in"><b>流程自动化案例</b><a href="#case1">数据管线</a><a href="#case2">网关运维</a><a href="#case3">量化定时链</a><a href="#demo">故障演练</a><a href="#method">方法论</a></div></div>
 <div class="wrap">
 <p><a class="back" href="/projects.html?format=case">← 方案与案例</a></p>
-<p class="eyebrow">AUTOMATION IN PRODUCTION</p>
-<h1>三条零人工运行的自动化管线</h1>
-<p class="sub">流程自动化的难点不在「跑通一次」，而在无人值守长期运行：数据会脏、上游会挂、账号会被封。下面三条管线都在生产环境真实运行，每一条都有校验、兜底与告警。</p>
+<p class="eyebrow">AUTOMATION IN PRODUCTION · 生产环境案例</p>
+<h1>三条零人工运行的<br><span class="hl">自动化管线</span></h1>
+<p class="sub">流程自动化的难点不在「跑通一次」，而在无人值守长期运行：数据会脏、上游会挂、账号会被封、额度会耗尽。下面三条管线都在生产环境真实运行，每一条都有校验、兜底与告警——这也是企业流程自动化交付的标准形态。</p>
+<div class="tags"><span class="tag">数据管线</span><span class="tag">网关运维</span><span class="tag">定时任务链</span><span class="tag">健康探活</span><span class="tag">自动容灾</span><span class="tag">含故障演练演示</span></div>
 
 <div class="metrics">
 <div class="metric"><strong>230+</strong><span>模型数据每日自动维护</span></div>
-<div class="metric"><strong>14</strong><span>LLM 渠道每日实测探活</span></div>
+<div class="metric"><strong>14</strong><span>LLM 渠道每日真实探活</span></div>
 <div class="metric"><strong>99.9997%</strong><span>量化行情数据覆盖率</span></div>
 <div class="metric"><strong>0</strong><span>日常人工操作</span></div>
 </div>
 
-<div class="case">
+<div class="sec" id="case1">
 <h2>案例一 · AI 模型数据管线</h2>
+<p class="lede">一个面向开发者的模型选型站，目录数据曾经靠人工维护，现在全自动。</p>
 <div class="flow"><span class="step">每日采集 13 家数据源</span><span class="arr">→</span><span class="step">Schema 校验</span><span class="arr">→</span><span class="step">健康监控</span><span class="arr">→</span><span class="step">新模型自动登记</span><span class="arr">→</span><span class="step">AI 补录定性字段</span><span class="arr">→</span><span class="step">自动部署</span></div>
-<div class="grid">
+<div class="grid3">
 <div class="cell"><h3>原来</h3><p>人工维护 230+ 个模型的价格、上下文与能力信息，更新一次数小时，新模型靠人肉发现，经常滞后数周。</p></div>
 <div class="cell"><h3>自动化后</h3><p>客观数据每日同步，新模型重复发现后自动登记进目录，中文名与能力评级每周 AI 批量补录，推送即部署上线。</p></div>
 <div class="cell"><h3>兜底设计</h3><p>免费标注与核实日期保留人工确认防误标；校验不过的数据不推送——宁可不上线，不上错数据。</p></div>
 </div>
 </div>
 
-<div class="case">
+<div class="sec" id="case2">
 <h2>案例二 · LLM 网关自动化运维</h2>
+<p class="lede">30+ 个模型渠道的网关，渠道生死曾经靠业务报错才发现。</p>
 <div class="flow"><span class="step">每日真实对话探活</span><span class="arr">→</span><span class="step">死渠道自动禁用</span><span class="arr">→</span><span class="step">模型目录同步</span><span class="arr">→</span><span class="step">每周侦察评分</span><span class="arr">→</span><span class="step">fallback 自动重排</span></div>
-<div class="grid">
-<div class="cell"><h3>原来</h3><p>30+ 个模型渠道靠人工排查，key 过期、上游封号、余额耗尽，要等业务报错才发现。</p></div>
-<div class="cell"><h3>自动化后</h3><p>渠道健康每日用真实对话实测（只查模型列表会假阳性），失效渠道自动摘除，备用顺序按实测评分自动维护。</p></div>
+<div class="grid3">
+<div class="cell"><h3>原来</h3><p>key 过期、上游封号、余额耗尽、模型下线，全靠人工排查，业务先报错、人后知道。</p></div>
+<div class="cell"><h3>自动化后</h3><p>渠道健康每日用真实对话实测——只查模型列表会假阳性（账号被封时列表仍返回 200），失效渠道自动摘除，备用顺序按实测评分自动维护。</p></div>
 <div class="cell"><h3>真实事件</h3><p>主力上游账号被封当天，流量自动切到备用渠道，业务无感知；人工只需事后处理申诉。</p></div>
 </div>
 </div>
 
-<div class="case">
+<div class="sec" id="demo">
+<h2>故障演练演示 · 网关容灾</h2>
+<p class="lede">点一个故障场景，看管线如何自愈。演示为前端本地模拟，逻辑与生产环境一致，开源实现见文末。</p>
+<div class="sim">
+<div class="sim-head"><span>gateway-health-monitor</span><span id="simState">● 全部渠道健康</span></div>
+<div class="sim-body" id="simBody">[09:30] 每日探活开始
+[09:30] 渠道 A 主力上游    ✓ 200 · 412ms · 健康分 98
+[09:30] 渠道 B 备用上游    ✓ 200 · 388ms · 健康分 96
+[09:30] 渠道 C 免费渠道    ✓ 200 · 640ms · 健康分 91
+[09:30] 路由顺序：A → B → C，业务正常</div>
+<div class="sim-btns">
+<button onclick="sim(0)">模拟：主力账号被封</button>
+<button onclick="sim(1)">模拟：渠道限流 429</button>
+<button onclick="sim(2)">模拟：新模型上线</button>
+</div>
+</div>
+</div>
+
+<div class="sec" id="case3">
 <h2>案例三 · 量化研究定时链</h2>
+<p class="lede">A 股量化研究的数据、复核与模拟盘结算，曾经是每日重复劳动。</p>
 <div class="flow"><span class="step">行情数据更新</span><span class="arr">→</span><span class="step">因子复核</span><span class="arr">→</span><span class="step">模拟盘结算</span><span class="arr">→</span><span class="step">健康检查</span><span class="arr">→</span><span class="step">异常告警</span></div>
-<div class="grid">
-<div class="cell"><h3>原来</h3><p>数据更新、策略复核、模拟盘结算是每日重复劳动，漏跑一次研究链就断一天。</p></div>
+<div class="grid3">
+<div class="cell"><h3>原来</h3><p>数据更新、策略复核、模拟盘结算靠人盯，漏跑一次研究链就断一天，结论还容易自欺。</p></div>
 <div class="cell"><h3>自动化后</h3><p>定时链全自动运行，1185 万行行情库持续更新，console 只读观察净值、持仓与系统健康。</p></div>
 <div class="cell"><h3>兜底设计</h3><p>PIT 回归测试拦截未来数据偷看，因子错题本记录失效证据，实盘闸门 fail-closed——自动化不等于放任。</p></div>
 </div>
 <img class="shot" src="/assets/projects/a-share/quant-admin.webp" alt="量化管理后台实拍">
 <p class="cap">量化前哨管理后台实拍：健康快照、待决事项与数据覆盖率一屏可见</p>
 </div>
+
+<div class="sec" id="method">
+<h2>方法论 · 自动化交付的五条标准</h2>
+<table>
+<tr><th>标准</th><th>做法</th><th>反例</th></tr>
+<tr><td>探活要真实</td><td>用真实业务请求验证，不看表面状态码</td><td>只查模型列表，封号了还显示健康</td></tr>
+<tr><td>失败要降级</td><td>每条链有备用路径，自动切换、业务无感知</td><td>单点依赖，挂了等人工</td></tr>
+<tr><td>数据要校验</td><td>Schema 与业务规则双重校验，不过不推送</td><td>脏数据直接上线</td></tr>
+<tr><td>诚信要留痕</td><td>人工确认项明确标注，自动化不冒充人工</td><td>自动刷核实日期装新鲜</td></tr>
+<tr><td>异常要告警</td><td>失败有通知、有日志、有复盘入口</td><td>静默失败，几周后才发现</td></tr>
+</table>
+<p>三条管线的核心逻辑已开源：<a href="https://github.com/H3108/hush-ai-delivery-kit" target="_blank" rel="noopener">Hush AI Delivery Kit</a>（gateway-fallback 等模块），可直接克隆运行。</p>
 </div>
+</div>
+<script>
+var SIM=[
+ {state:"● 已自动切换备用渠道",html:'[14:02] 渠道 A 请求失败：<span class="bad">403 account_banned</span>\n[14:02] 健康分 A：98 → 58，标记禁用，停止向 A 发流量\n[14:02] 路由自动切换：<span class="ok">B → C</span>，业务请求无感知\n[14:02] 告警已推送：主力渠道被封，请人工处理申诉\n[14:03] 复探确认 A 仍不可用，保持禁用，每日自动复查'},
+ {state:"● 限流渠道已降权",html:'[11:47] 渠道 A 返回 <span class="warn">429 rate_limit</span>（连续 3 次）\n[11:47] 健康分 A：98 → 74，流量权重下调\n[11:47] 新请求优先走 B，A 保留低比例试探流量\n[11:52] A 限流窗口结束，探活恢复 200，权重逐步回升\n[11:52] 全程无业务报错，未触发人工告警'},
+ {state:"● 新模型已自动登记",html:'[03:23] 每日采集完成：发现新模型 3 个\n[03:23] Schema 校验通过，价格/上下文与上游一致\n[03:24] 重复发现计数达标，自动登记进目录（能力字段待补录）\n[03:24] 部署完成，站点目录已更新\n[周一 10:00] AI 补录中文名与能力评级，人工抽查'}
+];
+function sim(i){
+ document.getElementById('simBody').innerHTML=SIM[i].html;
+ document.getElementById('simState').textContent=SIM[i].state;
+}
+</script>
 </body>
 </html>
