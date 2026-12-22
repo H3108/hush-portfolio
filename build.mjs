@@ -55,7 +55,7 @@ function miniProgramScan(project, root = '', buttonClass = '') {
 }
 
 function layout({ title, description, content, current = '', root = '' }) {
-  const nav = [['home','index.html','首页'], ['work','projects.html','全部作品'], ['about','index.html#about','关于我']];
+  const nav = [['home','index.html','首页'], ['work','projects.html','全部作品'], ['case','case/index.html','方案与案例'], ['about','index.html#about','关于我']];
   return `<!doctype html>
 ${generatedMarker}
 <html lang="zh-CN">
@@ -285,8 +285,10 @@ for (const name of await readdir(join(output, 'work'))) {
 await Promise.all([...pages].map(([file, html]) => writeFile(join(output, file), html)));
 
 if (exporting) {
+  const caseFiles = (await readdir(join(root, 'case')).catch(() => []))
+    .filter(name => name.endsWith('.html')).map(name => `case/${name}`);
   const staticFiles = [...new Set([
-    'css/style.css', 'js/main.js', 'assets/geist.woff2', 'assets/geist-OFL.txt',
+    'css/style.css', 'js/main.js', 'assets/geist.woff2', 'assets/geist-OFL.txt', ...caseFiles,
     ...projects.flatMap(project => mediaFiles(project).map(file => `assets/${file}`)),
   ])];
   const manifestPath = join(output, '.export-manifest.json');

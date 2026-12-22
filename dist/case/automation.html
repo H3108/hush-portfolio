@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流程自动化案例 — Hush</title>
+<meta name="description" content="三条在生产环境零人工运行的自动化管线：模型数据、LLM 网关运维、量化定时链。">
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0f17;color:#e6edf3;margin:0;padding:48px 20px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:32px;margin:0 0 8px}
+.sub{color:#8b98a9;margin:0 0 36px;line-height:1.7}
+.case{background:#121926;border:1px solid #1f2a3d;border-radius:14px;padding:28px;margin:0 0 20px}
+.case h2{font-size:22px;margin:0 0 6px}
+.flow{color:#7fb0ff;font-size:14px;margin:0 0 16px;line-height:1.8}
+.case p{color:#a7b4c4;line-height:1.8}
+.case b{color:#e6edf3}
+.back{color:#7fb0ff;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a class="back" href="/case/">← 方案与案例</a></p>
+<h1>三条零人工运行的自动化管线</h1>
+<p class="sub">企业流程自动化的核心不是「能跑一次」，而是无人值守长期运行：有校验、有兜底、有告警。下面三条管线都在生产环境真实运行。</p>
+
+<div class="case">
+<h2>案例一 · AI 模型数据管线</h2>
+<p class="flow">每日采集 13 家数据源 → Schema 校验 → 健康监控 → 新模型自动发现与登记 → AI 补录定性字段 → 自动部署上线</p>
+<p><b>原来：</b>人工维护 230+ 个模型的价格、上下文与能力信息，更新一次要数小时，且容易漏新模型。</p>
+<p><b>自动化后：</b>全程零人工。客观数据每日自动同步，新模型重复发现后自动登记进目录，定性字段每周由 AI 批量补录，推送即部署。</p>
+<p><b>兜底设计：</b>免费标注与核实日期保留人工确认，防止误标与刷日期；校验不过的数据不推送，宁可不上线也不上错数据。</p>
+</div>
+
+<div class="case">
+<h2>案例二 · LLM 网关自动化运维</h2>
+<p class="flow">每日真实对话探活 → 死渠道自动禁用 → 模型目录自动同步 → 每周模型侦察评分 → fallback 链自动维护</p>
+<p><b>原来：</b>30+ 个模型渠道靠人工排查，哪个 key 过期、哪个上游封号，要等业务报错才发现。</p>
+<p><b>自动化后：</b>渠道健康每日实测（真实对话而非只查模型列表），失效渠道自动摘除；每周按实测评分自动重排备用模型顺序。</p>
+<p><b>真实事件：</b>主力上游账号被封当天，系统自动切换到备用渠道，业务无感知；人工只需事后处理申诉。</p>
+</div>
+
+<div class="case">
+<h2>案例三 · 量化研究定时链</h2>
+<p class="flow">行情数据更新 → 因子复核 → 模拟盘结算 → 健康检查 → 异常推送告警</p>
+<p><b>原来：</b>数据更新、策略复核、模拟盘结算是每日重复劳动，漏跑一次研究链就断一天。</p>
+<p><b>自动化后：</b>定时链全自动运行，console 只读观察净值、持仓与系统健康；新模块进生产必须通过实验验证，实盘闸门 fail-closed。</p>
+<p><b>兜底设计：</b>PIT 回归测试拦截未来数据偷看，因子错题本记录每次失效证据——自动化不等于放任，每一步都有验证。</p>
+</div>
+</div>
+</body>
+</html>

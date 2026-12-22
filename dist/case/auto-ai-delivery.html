@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>辉达汽车集团 AI 数字化落地实施方案</title>
+<style>
+  :root{
+    --bg:#f6f7f8;
+    --surface:#ffffff;
+    --surface-2:#eef1f3;
+    --ink:#17212b;
+    --ink-2:#44525f;
+    --ink-3:#71808d;
+    --line:#d9e0e5;
+    --accent:#0e6b5c;
+    --accent-soft:#e3f1ed;
+    --accent-ink:#0a4f43;
+    --warn:#9a5b00;
+    --warn-soft:#fdf3e0;
+    --danger:#a33327;
+    --danger-soft:#fbeae7;
+    --info:#1f5d8c;
+    --info-soft:#e7f0f7;
+    --radius:10px;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10151a;
+      --surface:#181f26;
+      --surface-2:#202932;
+      --ink:#e8edf1;
+      --ink-2:#b3bfc9;
+      --ink-3:#8494a2;
+      --line:#2c3843;
+      --accent:#3cb79e;
+      --accent-soft:#12332c;
+      --accent-ink:#8fd8c7;
+      --warn:#e0a94e;
+      --warn-soft:#3a2f14;
+      --danger:#e08a7d;
+      --danger-soft:#3a211c;
+      --info:#7db3dd;
+      --info-soft:#173146;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15.5px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-ink);text-decoration:none;}
+  h1,h2,h3,h4{line-height:1.35;margin:0;}
+  p{margin:0 0 .7em;}
+  ul{margin:0;padding-left:1.15em;}
+  li{margin:.28em 0;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+  /* ---- top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap;}
+  .brand{font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink);}
+  .brand small{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px;letter-spacing:.02em;}
+  nav.toc{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;}
+  nav.toc a{
+    padding:5px 10px;border-radius:6px;color:var(--ink-2);font-size:13.5px;white-space:nowrap;
+  }
+  nav.toc a:hover{background:var(--surface-2);color:var(--ink);}
+  nav.toc a.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;}
+  .btn-print{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;
+  }
+  .btn-print:hover{background:var(--surface-2);}
+
+  /* ---- hero ---- */
+  .hero{background:var(--surface);border-bottom:1px solid var(--line);}
+  .hero-in{padding:44px 0 34px;}
+  .hero .kicker{
+    display:inline-block;font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);
+    padding:3px 10px;border-radius:99px;font-weight:600;margin-bottom:14px;
+  }
+  .hero h1{font-size:31px;font-weight:800;letter-spacing:.01em;max-width:22em;}
+  .hero .sub{font-size:17px;color:var(--ink-2);margin-top:12px;max-width:44em;}
+  .disclaimer{
+    margin-top:20px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface-2);font-size:13.5px;color:var(--ink-2);max-width:60em;
+  }
+  .disclaimer b{color:var(--ink);}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .tag{
+    font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);
+    color:var(--ink-2);background:var(--surface);
+  }
+  .tag.demo{border-color:var(--warn);color:var(--warn);background:var(--warn-soft);}
+
+  /* ---- sections ---- */
+  section{padding:44px 0 8px;scroll-margin-top:96px;}
+  .sec-head{margin-bottom:20px;}
+  .sec-head .num{
+    font-size:12.5px;font-weight:700;color:var(--accent-ink);letter-spacing:.12em;
+  }
+  .sec-head h2{font-size:24px;font-weight:800;margin-top:4px;}
+  .sec-head .lede{color:var(--ink-2);margin-top:8px;max-width:56em;}
+
+  .grid{display:grid;gap:14px;}
+  .grid.c2{grid-template-columns:repeat(2,1fr);}
+  .grid.c3{grid-template-columns:repeat(3,1fr);}
+  .grid.c4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  }
+  .card h3{font-size:16.5px;font-weight:700;margin-bottom:8px;}
+  .card h4{font-size:14.5px;font-weight:700;margin-bottom:6px;}
+  .card .small, .small{font-size:13.5px;color:var(--ink-2);}
+  .card ul{font-size:14.5px;}
+
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .principle{background:var(--accent-soft);border-radius:var(--radius);padding:18px 20px;}
+  .principle .pn{font-size:12px;font-weight:700;color:var(--accent-ink);letter-spacing:.1em;}
+  .principle p{margin:6px 0 0;font-weight:600;font-size:15px;}
+
+  /* ---- tables ---- */
+  .tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+  thead th{background:var(--surface-2);font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:none;}
+  td .muted{color:var(--ink-3);font-size:12.5px;display:block;}
+  .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;font-weight:600;white-space:nowrap;}
+  .pill.hi{background:var(--accent-soft);color:var(--accent-ink);}
+  .pill.mid{background:var(--info-soft);color:var(--info);}
+  .pill.lo{background:var(--surface-2);color:var(--ink-2);}
+  .pill.risk-hi{background:var(--danger-soft);color:var(--danger);}
+  .pill.risk-mid{background:var(--warn-soft);color:var(--warn);}
+  .pill.risk-lo{background:var(--accent-soft);color:var(--accent-ink);}
+
+  /* ---- flow diagrams ---- */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .flow .step{
+    flex:1 1 110px;min-width:104px;background:var(--surface-2);border-radius:8px;
+    padding:10px 12px;font-size:13.5px;font-weight:600;text-align:center;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .flow .step small{display:block;font-weight:400;color:var(--ink-2);font-size:12px;margin-top:2px;}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-3);padding:0 4px;font-size:15px;}
+  .flow .step.ai{background:var(--accent-soft);color:var(--accent-ink);}
+  .flow .step.human{background:var(--warn-soft);color:var(--warn);}
+  .flow-note{font-size:13px;color:var(--ink-3);margin-top:8px;}
+
+  /* ---- architecture ---- */
+  .arch{display:flex;flex-direction:column;gap:10px;}
+  .arch-layer{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 18px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;
+  }
+  .arch-layer .lname{font-weight:700;font-size:14.5px;}
+  .arch-layer .lname small{display:block;font-weight:400;color:var(--ink-3);font-size:12px;margin-top:2px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{
+    font-size:13px;padding:4px 11px;border-radius:6px;background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .chip.core{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:600;}
+  .arch-arrow{text-align:center;color:var(--ink-3);font-size:13px;line-height:1;}
+
+  /* ---- timeline ---- */
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;position:relative;}
+  .stage .snum{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:700;margin-bottom:10px;
+  }
+  .stage h3{font-size:16px;margin-bottom:4px;}
+  .stage .dur{font-size:12.5px;color:var(--ink-3);margin-bottom:10px;}
+  .stage h5{margin:12px 0 4px;font-size:13px;color:var(--accent-ink);letter-spacing:.04em;}
+  .stage ul{font-size:13.5px;}
+  .gate{font-size:13px;background:var(--surface-2);border-radius:6px;padding:8px 10px;margin-top:10px;color:var(--ink-2);}
+  .gate b{color:var(--ink);}
+
+  /* ---- demo ---- */
+  .demo-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .demo-head{
+    padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface-2);
+  }
+  .demo-head h3{font-size:16px;}
+  .demo-body{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .demo-body.single{grid-template-columns:1fr;}
+  label.flabel{display:block;font-size:13px;font-weight:700;margin:0 0 6px;}
+  textarea,input[type=text]{
+    width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);
+    color:var(--ink);padding:10px 12px;font-size:14.5px;font-family:inherit;line-height:1.6;resize:vertical;
+  }
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent;}
+  .sample-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .sbtn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:99px;
+    padding:5px 12px;font-size:13px;cursor:pointer;
+  }
+  .sbtn:hover,.sbtn.on{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft);}
+  .btn{
+    border:none;border-radius:8px;padding:10px 20px;font-size:14.5px;font-weight:600;cursor:pointer;
+    background:var(--accent);color:#fff;
+  }
+  .btn:disabled{opacity:.55;cursor:wait;}
+  .btn.ghost{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);}
+  .btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .err{display:none;margin-top:10px;font-size:13.5px;color:var(--danger);background:var(--danger-soft);border-radius:8px;padding:9px 12px;}
+  .err.show{display:block;}
+  .result{min-height:120px;}
+  .result .empty{color:var(--ink-3);font-size:14px;border:1px dashed var(--line);border-radius:8px;padding:22px;text-align:center;}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:14px;margin-bottom:14px;}
+  .kv dt{color:var(--ink-3);font-weight:600;}
+  .kv dd{margin:0;}
+  .result h4{font-size:14px;margin:14px 0 6px;color:var(--accent-ink);}
+  .result ul{font-size:14px;}
+  .script-box{
+    background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.75;
+  }
+  .cite{
+    border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13.5px;background:var(--surface);
+  }
+  .cite .ct{font-weight:700;font-size:13.5px;}
+  .cite .cm{color:var(--ink-3);font-size:12px;margin:2px 0 6px;}
+  .cite .cc{color:var(--ink-2);}
+  .noans{
+    border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);
+    border-radius:8px;padding:14px 16px;font-size:14px;font-weight:600;
+  }
+  .spinner{
+    display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--accent);
+    border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .mode-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);}
+
+  /* ---- form (review template) ---- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-grid .full{grid-column:1/-1;}
+  .form-grid textarea{min-height:64px;}
+  select{
+    width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);
+    padding:10px 12px;font-size:14.5px;font-family:inherit;
+  }
+  .summary-out{
+    display:none;margin-top:16px;background:var(--surface-2);border-radius:8px;padding:16px 18px;
+    font-size:14px;white-space:pre-wrap;line-height:1.8;
+  }
+  .summary-out.show{display:block;}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface);}
+  footer .wrap{padding:26px 20px 34px;font-size:13.5px;color:var(--ink-2);}
+  .totop{
+    position:fixed;right:18px;bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;
+    background:var(--accent);color:#fff;border:none;font-size:19px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;
+  }
+  .totop.show{display:flex;}
+
+  @media (max-width:900px){
+    .grid.c3,.grid.c4,.stages{grid-template-columns:repeat(2,1fr);}
+    .principles{grid-template-columns:1fr;}
+    .demo-body{grid-template-columns:1fr;}
+    .arch-layer{grid-template-columns:1fr;gap:8px;}
+    .hero h1{font-size:25px;}
+    .brand small{display:none;}
+  }
+  @media (max-width:640px){
+    .topbar{position:static;}
+    .topbar-in{gap:8px;padding:8px 0;}
+    nav.toc{margin-left:0;}
+    nav.toc a{padding:4px 8px;font-size:13px;}
+    .grid.c2,.grid.c3,.grid.c4,.stages,.form-grid{grid-template-columns:1fr;}
+    section{padding:34px 0 4px;}
+    .flow{flex-direction:column;}
+    .flow .arrow{transform:rotate(90deg);padding:2px 0;}
+    .flow .step{flex:none;}
+    /* tables become stacked cards */
+    .tbl-wrap{border:none;background:transparent;overflow:visible;}
+    table,tbody,tr,td{display:block;width:100%;}
+    thead{display:none;}
+    tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;padding:8px 4px;}
+    td{border-bottom:none;padding:6px 14px;}
+    td:first-child{font-weight:700;}
+    .kv{grid-template-columns:84px 1fr;}
+  }
+  @media print{
+    .topbar,.totop,.btn-print,.btn-row,.sample-btns{display:none !important;}
+    body{background:#fff;}
+    section{padding:22px 0 4px;}
+    .card,.demo-box,.tbl-wrap,.stage{break-inside:avoid;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .spinner{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">辉达汽车集团 AI 落地实施方案<small>AI DELIVERY PROPOSAL · 汽车经销商集团</small></div>
+    <nav class="toc" id="toc">
+      <a href="#overview">项目总览</a>
+      <a href="#scenarios">业务场景</a>
+      <a href="#architecture">技术架构</a>
+      <a href="#apps">AI 应用方案</a>
+      <a href="#delivery">实施交付</a>
+      <a href="#training">培训推广</a>
+      <a href="#metrics">指标与复盘</a>
+      <a href="#risk">风险与安全</a>
+      <a href="#demo">在线演示</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <span class="kicker">解决方案 · 实施交付</span>
+    <h1>辉达汽车集团 AI 数字化落地实施方案</h1>
+    <p class="sub">从系统集成、业务智能化到门店推广，构建可落地、可衡量、可持续优化的集团 AI 工作体系。</p>
+    <div class="disclaimer">
+      <b>方案说明：</b>本方案根据公开信息及汽车经销商行业常见业务场景进行设计，实际系统、业务流程与接口情况需通过项目调研确认。本页面为方案展示与交互演示，<b>不代表已获得辉达集团内部资料，也不代表已完成真实部署</b>；页面中所有客户、车型与业务数据均为模拟示例。
+    </div>
+    <div class="hero-meta">
+      <span class="tag">面向对象：集团管理层 / IT 负责人 / 业务负责人</span>
+      <span class="tag">覆盖：整车销售 · 二手车 · 售后 · 营销 · 内部办公</span>
+      <span class="tag demo">含 2 个可交互演示（模拟数据）</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ 1 项目总览 ============ -->
+<section id="overview">
+  <div class="sec-head">
+    <div class="num">01 · OVERVIEW</div>
+    <h2>项目总览</h2>
+    <p class="lede">一页回答三个问题：为什么做 AI、准备做什么、如何落地。核心目标不是"上一个聊天机器人"，而是把 AI 嵌入现有业务系统与工作流程，让每个场景的效果都能被基线数据验证。</p>
+  </div>
+
+  <div class="grid c3">
+    <div class="card">
+      <h3>要解决的问题</h3>
+      <ul>
+        <li>销售顾问整理客户信息、准备跟进话术耗时，线索跟进不及时</li>
+        <li>车型资料、销售规范、企业制度分散，查询靠翻文档、问同事</li>
+        <li>CRM 重复录入、跨系统来回切换，一线负担重</li>
+        <li>二手车评估、售后问题处理依赖个人经验，标准不统一</li>
+        <li>营销内容产出慢，内部办公重复查询与文档处理多</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>建设目标</h3>
+      <ul>
+        <li>降低客户信息整理与跟进话术准备时间</li>
+        <li>提高车型资料、销售规范与企业制度的查询效率</li>
+        <li>减少 CRM 重复录入与跨系统操作</li>
+        <li>辅助二手车评估资料整理与售后知识查询</li>
+        <li>提高营销内容产出效率</li>
+        <li>建立可监控、可评估、可持续优化的 AI 应用体系</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>落地方式</h3>
+      <ul>
+        <li>先调研定基线，再选 2–3 个高频场景做 PoC</li>
+        <li>单店试点跑通流程与培训，再按数据决定推广</li>
+        <li>所有写操作保留人工确认与审计日志</li>
+        <li>每阶段设进入条件与验收门槛，不达标不扩围</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+  <div class="principles">
+    <div class="principle"><div class="pn">原则一</div><p>业务系统提供权威数据，AI 负责理解、整理、辅助决策和执行受控任务。</p></div>
+    <div class="principle"><div class="pn">原则二</div><p>先选高频、低风险、易衡量的业务场景试点，再逐步推广。</p></div>
+    <div class="principle"><div class="pn">原则三</div><p>先验证价值，再增加自动化程度——不为了引入 AI 而引入 AI。</p></div>
+  </div>
+
+  <div style="height:22px"></div>
+  <h3 style="font-size:17px;margin-bottom:10px;">场景优先级矩阵</h3>
+  <p class="small" style="margin-bottom:12px;">按业务价值、实施难度、数据依赖与风险等级排序，决定试点顺序。评级为方案阶段的初步判断，须在调研阶段结合实际系统条件复核。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>场景</th><th>业务价值</th><th>实施难度</th><th>数据依赖</th><th>风险等级</th><th>推荐阶段</th></tr></thead>
+      <tbody>
+        <tr><td>车型资料与销售话术知识库（RAG）</td><td><span class="pill hi">高</span></td><td><span class="pill lo">低</span></td><td>车型文档、话术库</td><td><span class="pill risk-lo">低</span></td><td>阶段二 PoC 首选</td></tr>
+        <tr><td>销售线索跟进助手</td><td><span class="pill hi">高</span></td><td><span class="pill mid">中</span></td><td>企微会话、CRM 线索</td><td><span class="pill risk-mid">中</span></td><td>阶段二 PoC 首选</td></tr>
+        <tr><td>企业制度与办公助手</td><td><span class="pill mid">中</span></td><td><span class="pill lo">低</span></td><td>制度文档、SOP</td><td><span class="pill risk-lo">低</span></td><td>阶段二 PoC</td></tr>
+        <tr><td>企微 + CRM 自动更新与线索流转</td><td><span class="pill hi">高</span></td><td><span class="pill hi">高</span></td><td>CRM/DMS 接口与授权</td><td><span class="pill risk-hi">高</span></td><td>阶段三试点（先只读后写入）</td></tr>
+        <tr><td>售后智能辅助</td><td><span class="pill mid">中</span></td><td><span class="pill mid">中</span></td><td>工单系统、保养政策</td><td><span class="pill risk-mid">中</span></td><td>阶段三试点</td></tr>
+        <tr><td>AI 营销内容生产</td><td><span class="pill mid">中</span></td><td><span class="pill lo">低</span></td><td>车型卖点、品牌规范</td><td><span class="pill risk-mid">中</span></td><td>阶段三试点</td></tr>
+        <tr><td>二手车评估辅助</td><td><span class="pill mid">中</span></td><td><span class="pill hi">高</span></td><td>车况记录、第三方数据授权</td><td><span class="pill risk-hi">高</span></td><td>阶段四评估后推广</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 2 业务场景 ============ -->
+<section id="scenarios">
+  <div class="sec-head">
+    <div class="num">02 · BUSINESS SCENARIOS</div>
+    <h2>业务场景</h2>
+    <p class="lede">七个场景对应集团五大业务域。每个场景都明确 AI 做什么、不做什么、哪一步必须由人确认——边界先讲清，落地才不会翻车。</p>
+  </div>
+
+  <h3 style="font-size:17px;margin-bottom:10px;">5.1 整车销售与销售线索跟进</h3>
+  <div class="flow" aria-label="销售线索流程">
+    <div class="step">线索进入</div><div class="arrow">→</div>
+    <div class="step ai">客户需求提取<small>AI</small></div><div class="arrow">→</div>
+    <div class="step ai">意向识别<small>AI 辅助 · 规则可解释</small></div><div class="arrow">→</div>
+    <div class="step">线索分配</div><div class="arrow">→</div>
+    <div class="step ai">跟进建议<small>AI</small></div><div class="arrow">→</div>
+    <div class="step">试驾邀约</div><div class="arrow">→</div>
+    <div class="step">报价与成交</div><div class="arrow">→</div>
+    <div class="step ai">复盘<small>AI 汇总</small></div>
+  </div>
+  <p class="flow-note">AI 从咨询与聊天记录中提取预算、车型偏好、购车时间、用车需求与关注问题，生成结构化客户摘要；跟进话术由「企业微信私域 AI 话术助手」承载——销售顾问在企业微信侧边栏按客户所处阶段（跟进、邀约、战败激活）生成话术草稿，人工确认后发送；AI 还识别超时未跟进线索并提醒顾问。跟进摘要经授权人员确认后才写回 CRM。意向判断只作辅助分级，不直接等同于 CRM 正式状态。下方「在线演示」Demo A 即此场景的可交互原型。</p>
+
+  <div class="card" style="margin-top:14px;">
+    <h4>AI 外呼（可选触达通道 · 候选能力）</h4>
+    <ul>
+      <li><b>用途：</b>新线索首轮标准化触达（核实购车需求、邀约到店），以及战败 / 沉睡线索的批量激活</li>
+      <li><b>合规前置：</b>使用合规外呼线路与号码，控制拨打时段与频次；客户明确拒绝后立即停止呼叫并打标</li>
+      <li><b>过程监控：</b>接通率、拒接率、平均通话时长纳入运营看板，指标异常波动时停拨复盘</li>
+      <li><b>转人工：</b>识别到明确意向信号后，将通话摘要与意向标签实时回传，转销售顾问人工跟进，外呼不独立完成成交环节</li>
+      <li><b>留痕质检：</b>通话录音与转写文本全量留存，支持质检抽查、话术合规复核与争议追溯</li>
+    </ul>
+    <p class="small" style="margin-top:8px;"><b>启用条件：</b>AI 外呼为候选能力，是否启用须在调研阶段结合集团合规要求、线路资源与客户接受程度确认；本方案不将其表述为已落地能力。</p>
+  </div>
+
+  <div style="height:20px"></div>
+  <h3 style="font-size:17px;margin-bottom:10px;">5.2 企业微信与 CRM 自动更新、线索流转</h3>
+  <div class="flow" aria-label="系统接入流程">
+    <div class="step">企业微信消息 / 业务事件</div><div class="arrow">→</div>
+    <div class="step">身份与权限校验</div><div class="arrow">→</div>
+    <div class="step">业务集成服务</div><div class="arrow">→</div>
+    <div class="step">CRM 查询或更新</div><div class="arrow">→</div>
+    <div class="step ai">AI 辅助处理<small>摘要 / 提取 / 建议</small></div><div class="arrow">→</div>
+    <div class="step human">人工确认<small>写操作必要时</small></div><div class="arrow">→</div>
+    <div class="step">结果回传与审计日志</div>
+  </div>
+  <div class="grid c2" style="margin-top:14px;">
+    <div class="card">
+      <h4>定位说明</h4>
+      <ul>
+        <li>企业微信是员工入口与协作渠道之一，<b>不是</b>客户、库存、订单等全部数据的唯一来源</li>
+        <li>CRM/DMS 的厂商、版本、API 与授权情况，须在调研阶段逐项确认</li>
+        <li>实施顺序：先只读查询与摘要生成，再逐步开放受控写操作</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>写操作的安全要求</h4>
+      <ul>
+        <li>权限校验、幂等处理（同一事件不重复写入）、失败自动重试</li>
+        <li>全部操作留痕：谁、何时、改了什么、依据什么</li>
+        <li>无真实接口时提供<b>模拟连接器</b>并明确标注 Demo 模式，不伪装已打通</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+  <h3 style="font-size:17px;margin-bottom:10px;">5.3 车型资料与销售话术 RAG 知识库</h3>
+  <div class="flow" aria-label="知识库处理流程">
+    <div class="step">资料上传</div><div class="arrow">→</div>
+    <div class="step">文档解析</div><div class="arrow">→</div>
+    <div class="step">清洗与分段</div><div class="arrow">→</div>
+    <div class="step">元数据标注</div><div class="arrow">→</div>
+    <div class="step ai">Embedding</div><div class="arrow">→</div>
+    <div class="step ai">向量索引</div><div class="arrow">→</div>
+    <div class="step ai">语义检索</div><div class="arrow">→</div>
+    <div class="step ai">可选重排</div><div class="arrow">→</div>
+    <div class="step ai">模型生成</div><div class="arrow">→</div>
+    <div class="step">引用来源</div><div class="arrow">→</div>
+    <div class="step">用户反馈</div>
+  </div>
+  <div class="grid c2" style="margin-top:14px;">
+    <div class="card">
+      <h4>知识分类</h4>
+      <ul>
+        <li>车型配置、技术参数、车型差异</li>
+        <li>销售话术、竞品对比、常见异议处理</li>
+        <li>销售流程、接待规范、试驾流程</li>
+        <li>经授权并确认有效的销售政策</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>质量红线</h4>
+      <ul>
+        <li>每份文档保留来源、版本、生效时间与适用车型</li>
+        <li>检索不到可靠资料时明确提示"无法确认"，不自行编造</li>
+        <li>实时库存、现行报价、动态优惠走业务系统查询，不依赖静态知识库或模型记忆</li>
+        <li>上线前验证：检索召回率、答案正确率、引用准确率、无答案处理能力</li>
+      </ul>
+    </div>
+  </div>
+  <p class="flow-note">下方「在线演示」Demo B 为该知识库的模拟检索原型：内置示例文档、关键词匹配、引用溯源与无答案提示。</p>
+
+  <div style="height:20px"></div>
+  <div class="grid c2">
+    <div class="card">
+      <h3>5.4 企业制度与办公助手</h3>
+      <ul>
+        <li>企业制度与流程查询、内部知识检索</li>
+        <li>审批材料整理与完整性检查</li>
+        <li>会议纪要、任务提取、工作总结</li>
+        <li>常见人事行政问题答疑</li>
+        <li>周报、通知、制度文档初稿生成</li>
+      </ul>
+      <p class="small" style="margin-top:8px;"><b>权限设计：</b>按部门、角色、文档等级分级授权——财务制度不对销售岗开放，人事档案类文档仅限 HR 角色，杜绝"所有员工无差别访问所有资料"。</p>
+    </div>
+    <div class="card">
+      <h3>5.5 二手车评估辅助</h3>
+      <ul>
+        <li>车辆基础资料整理、车况检查记录结构化</li>
+        <li>维修保养记录摘要、市场参考资料查询</li>
+        <li>评估报告初稿生成、风险点与待补充材料提示</li>
+      </ul>
+      <p class="small" style="margin-top:8px;"><b>明确边界：</b>AI 只做信息整理、参考分析与报告辅助；最终估值、事故认定、车况结论由专业人员与经授权的数据来源确认。不凭不完整描述生成看似精确的估值；第三方车辆数据平台须先确认官方授权接口、数据质量与商业使用许可。</p>
+    </div>
+    <div class="card">
+      <h3>5.6 售后智能辅助</h3>
+      <ul>
+        <li>常见问题与售后服务规范查询</li>
+        <li>保养政策、服务流程、工单资料检索</li>
+        <li>客户反馈与投诉摘要、回访话术生成</li>
+        <li>服务工单分类与转派建议，复杂问题转人工</li>
+      </ul>
+      <p class="small" style="margin-top:8px;"><b>安全要求：</b>涉及车辆安全、故障诊断与维修操作的内容必须引用可靠资料；无充分依据不得下结论；涉及维修方案、费用承诺或安全风险时由专业人员审核后回复。</p>
+    </div>
+    <div class="card">
+      <h3>5.7 AI 营销内容生产</h3>
+      <ul>
+        <li>车型卖点提取，短视频脚本、社媒文案、活动宣传初稿</li>
+        <li>针对不同客户群体生成多个内容版本</li>
+        <li>内容审核、品牌口径检查、发布前人工确认</li>
+        <li>统计内容生产耗时与审核修改次数，纳入复盘</li>
+      </ul>
+      <p class="small" style="margin-top:8px;"><b>合规红线：</b>不得虚构价格、优惠、车辆性能、库存、金融政策或任何未经确认的承诺；价格与政策类信息一律以业务系统实时数据为准。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 技术架构 ============ -->
+<section id="architecture">
+  <div class="sec-head">
+    <div class="num">03 · ARCHITECTURE</div>
+    <h2>技术架构</h2>
+    <p class="lede">六层分层架构，三个关键区分：<b>知识检索</b>（静态文档，走 RAG）、<b>实时业务查询</b>（库存、报价、订单，走业务系统接口）、<b>模型推理</b>（理解与生成）三者职责分离，互不替代。任何一层都可独立替换供应商或部署方式。</p>
+  </div>
+
+  <div class="arch">
+    <div class="arch-layer">
+      <div class="lname">第一层 · 用户入口<small>员工在哪里用</small></div>
+      <div class="chips">
+        <span class="chip core">企业微信</span>
+        <span class="chip">飞书（备选）</span>
+        <span class="chip core">Web AI 工作台</span>
+      </div>
+    </div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer">
+      <div class="lname">第二层 · 应用与流程层<small>把 AI 变成业务流程</small></div>
+      <div class="chips">
+        <span class="chip core">AI 应用服务</span>
+        <span class="chip">Prompt 管理</span>
+        <span class="chip core">工作流编排</span>
+        <span class="chip">低代码编排（候选）</span>
+        <span class="chip">任务队列</span>
+        <span class="chip core">人工审核节点</span>
+      </div>
+    </div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer">
+      <div class="lname">第三层 · 业务集成层<small>与现有系统对接</small></div>
+      <div class="chips">
+        <span class="chip core">CRM 连接器</span>
+        <span class="chip core">DMS 连接器</span>
+        <span class="chip">OA / ERP 连接器</span>
+        <span class="chip">外部汽车平台连接器</span>
+        <span class="chip">API / Webhook 适配</span>
+        <span class="chip">身份鉴权 · 限流 · 日志 · 幂等与重试</span>
+      </div>
+    </div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer">
+      <div class="lname">第四层 · AI 能力层<small>模型与检索</small></div>
+      <div class="chips">
+        <span class="chip core">云端大模型</span>
+        <span class="chip">本地部署模型</span>
+        <span class="chip core">Embedding 模型</span>
+        <span class="chip">Reranker</span>
+        <span class="chip core">RAG 检索服务</span>
+        <span class="chip">工具调用与结构化输出</span>
+      </div>
+    </div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer">
+      <div class="lname">第五层 · 数据层<small>知识与业务数据分开管</small></div>
+      <div class="chips">
+        <span class="chip">车型与销售知识文档</span>
+        <span class="chip">企业制度和 SOP</span>
+        <span class="chip core">业务系统实时数据</span>
+        <span class="chip">向量数据库</span>
+        <span class="chip">关系数据库</span>
+        <span class="chip">日志、指标和审计记录</span>
+      </div>
+    </div>
+    <div class="arch-arrow">▼</div>
+    <div class="arch-layer">
+      <div class="lname">第六层 · 业务应用<small>最终交付给一线</small></div>
+      <div class="chips">
+        <span class="chip">销售线索跟进</span>
+        <span class="chip">CRM 自动更新与线索流转</span>
+        <span class="chip">企业知识助手</span>
+        <span class="chip">二手车评估辅助</span>
+        <span class="chip">售后智能辅助</span>
+        <span class="chip">营销内容生产</span>
+        <span class="chip">内部办公助手</span>
+      </div>
+    </div>
+  </div>
+  <p class="flow-note">设计要点：集成层统一做鉴权、限流、幂等与重试，业务系统更换厂商时只替换连接器；应用与流程层的工作流编排与 Prompt 配置优先采用低代码平台承载（候选方案，见第四章选型），便于业务侧参与调整，复杂系统集成再以代码方式做 API 适配；数据层中知识文档与业务实时数据分开存储、分开权限；全部调用留审计日志，支撑后续指标复盘与问题追溯。</p>
+</section>
+
+<!-- ============ 4 AI 应用方案 ============ -->
+<section id="apps">
+  <div class="sec-head">
+    <div class="num">04 · DEPLOYMENT OPTIONS</div>
+    <h2>AI 应用方案：模型部署选型</h2>
+    <p class="lede">三种部署方案按数据敏感度选，不预设答案。以下产品均为<b>候选备选技术</b>，不代表集团已采用；不预先假定硬件配置、模型规模、数据量或采购预算，最终选型须经 PoC 实测后确定。</p>
+  </div>
+
+  <div class="grid c3">
+    <div class="card">
+      <h3>方案 A · 云端模型</h3>
+      <p class="small"><b>优点：</b>启动快、模型选择多、基础设施维护成本低。</p>
+      <p class="small"><b>风险：</b>数据出域、调用费用随量增长、网络依赖、供应商限制。</p>
+      <p class="small"><b>适用：</b>低敏感度场景的快速验证，且符合企业数据政策时。</p>
+    </div>
+    <div class="card" style="border-color:var(--accent);">
+      <h3>方案 B · 混合部署 <span class="pill hi">推荐起点</span></h3>
+      <p class="small"><b>做法：</b>业务接口、知识库与数据管理部署在内部；按数据分类决定走云端还是本地模型。</p>
+      <p class="small"><b>价值：</b>兼顾效果、成本与数据控制，敏感数据不出域，通用问答用云端保效果。</p>
+      <p class="small"><b>适用：</b>大多数经销商集团的常态选择，PoC 阶段即可验证分流策略。</p>
+    </div>
+    <div class="card">
+      <h3>方案 C · 私有化部署</h3>
+      <p class="small"><b>做法：</b>本地推理服务、Embedding、向量数据库与业务服务全部内网运行。</p>
+      <p class="small"><b>须评估：</b>GPU 与显存、并发量、模型效果、运维能力与升级成本。</p>
+      <p class="small"><b>适用：</b>明确要求内网运行或对数据边界有严格要求的场景。</p>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>候选技术（备选）</th><th>用途</th><th>选型说明</th></tr></thead>
+      <tbody>
+        <tr><td>Ollama</td><td>本地模型快速验证</td><td>PoC 阶段低成本试跑本地模型，验证效果下限</td></tr>
+        <tr><td>vLLM</td><td>正式推理服务</td><td>按硬件与并发要求评估，适合私有化/混合方案的本地推理</td></tr>
+        <tr><td>Qdrant / pgvector / Milvus</td><td>向量检索</td><td>按数据规模与团队运维能力三选一，小规模可优先 pgvector 复用现有数据库</td></tr>
+        <tr><td>低代码编排平台（Dify / Coze / 集团现有低代码平台）</td><td>工作流编排与 Prompt 配置</td><td>候选方案：优先以低代码承载编排与 Prompt 配置，降低调整门槛、便于业务侧参与维护；复杂系统集成再以 Python/FastAPI 做 API 适配，最终选型经 PoC 确认</td></tr>
+        <tr><td>Python / FastAPI</td><td>AI 服务与系统适配</td><td>实现连接器、工作流与结构化输出接口</td></tr>
+        <tr><td>Docker</td><td>部署与环境隔离</td><td>统一各门店/环境部署方式，降低交付不一致风险</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="flow-note">选型纪律：任何组件进生产前，必须在 PoC 中用真实业务样本证明效果（回答正确率、引用准确率、响应时延、单次成本），证明不了就换或砍——新模块必须证明增益，才进生产系统。</p>
+</section>
+
+<!-- ============ 5 实施交付 ============ -->
+<section id="delivery">
+  <div class="sec-head">
+    <div class="num">05 · DELIVERY ROADMAP</div>
+    <h2>实施交付：四阶段路线</h2>
+    <p class="lede">每阶段都有明确的进入条件、验收条件与交付物；上一阶段不验收，下一阶段不开工。周期为参考值，可根据实际系统与团队条件调整。</p>
+  </div>
+
+  <div class="stages">
+    <div class="stage">
+      <span class="snum">1</span>
+      <h3>业务调研与方案设计</h3>
+      <div class="dur">参考周期：第 1–2 周</div>
+      <h5>主要工作</h5>
+      <ul>
+        <li>访谈管理层、门店员工与 IT 团队</li>
+        <li>梳理 CRM/DMS/OA/ERP、企业微信及外部平台</li>
+        <li>识别痛点、数据权限、API 条件与实施限制</li>
+        <li>确定优先场景、基线指标与验收方法</li>
+      </ul>
+      <h5>交付物</h5>
+      <ul>
+        <li>业务调研表、现状流程图</li>
+        <li>系统与数据清单</li>
+        <li>场景优先级矩阵</li>
+        <li>AI 解决方案与实施计划</li>
+      </ul>
+      <div class="gate"><b>验收门槛：</b>优先场景与基线指标经业务方签字确认；接口条件不明的系统单列风险项。</div>
+    </div>
+    <div class="stage">
+      <span class="snum">2</span>
+      <h3>PoC 与效果验证</h3>
+      <div class="dur">参考周期：第 3–5 周</div>
+      <h5>主要工作</h5>
+      <ul>
+        <li>搭建销售助手与知识库原型（即本页两个 Demo 的产品化版本）</li>
+        <li>验证 Prompt、检索质量、结构化输出与异常处理</li>
+        <li>验证接口条件与部署方式</li>
+        <li>建立测试用例与问题清单</li>
+      </ul>
+      <h5>交付物</h5>
+      <ul>
+        <li>可演示原型、测试报告</li>
+        <li>接口验证记录</li>
+        <li>风险清单</li>
+        <li>PoC 验收报告</li>
+      </ul>
+      <div class="gate"><b>验收门槛：</b>核心指标达预设线（如字段提取准确率、回答正确率）；未达标场景明确调整或暂停。</div>
+    </div>
+    <div class="stage">
+      <span class="snum">3</span>
+      <h3>单店试点与培训</h3>
+      <div class="dur">参考周期：第 6–9 周</div>
+      <h5>主要工作</h5>
+      <ul>
+        <li>选择一个门店或小团队试点</li>
+        <li>结合实际业务流程开展分层培训</li>
+        <li>观察使用情况，收集错误案例与改进需求</li>
+        <li>记录业务数据与使用反馈</li>
+      </ul>
+      <h5>交付物</h5>
+      <ul>
+        <li>试点上线清单</li>
+        <li>岗位操作手册、培训材料与记录</li>
+        <li>问题台账</li>
+        <li>阶段性效果报告</li>
+      </ul>
+      <div class="gate"><b>验收门槛：</b>目标用户周活跃与核心功能使用率达标；问题台账高优先级项清零或有明确处置。</div>
+    </div>
+    <div class="stage">
+      <span class="snum">4</span>
+      <h3>复盘与推广</h3>
+      <div class="dur">参考周期：第 10–12 周</div>
+      <h5>主要工作</h5>
+      <ul>
+        <li>对比试点前后业务指标</li>
+        <li>分析模型错误、使用障碍、接口问题与成本</li>
+        <li>优化 Prompt、知识库、工作流与培训内容</li>
+        <li>按数据决定扩大、调整或暂停推广</li>
+      </ul>
+      <h5>交付物</h5>
+      <ul>
+        <li>项目复盘报告、业务价值评估</li>
+        <li>优化计划、推广建议</li>
+        <li>运维与持续改进机制</li>
+      </ul>
+      <div class="gate"><b>验收门槛：</b>复盘结论有数据支撑；推广决策（扩大/调整/暂停）由管理层确认后执行。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 培训推广 ============ -->
+<section id="training">
+  <div class="sec-head">
+    <div class="num">06 · TRAINING & ADOPTION</div>
+    <h2>培训推广</h2>
+    <p class="lede">培训按岗位分层设计，目标是"用得起来"而不是"听过一遍课"。对一线抵触的解法不是反复强调配合，而是把工具嵌进现有工作流、减少额外录入，并用真实业务反馈持续优化——低使用率先查工具与流程的问题，不先归因于员工。</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>培训对象</th><th>培训内容</th><th>形式与考核</th></tr></thead>
+      <tbody>
+        <tr><td>管理层</td><td>项目目标、权限边界、指标口径与管理方式</td><td>专题汇报；能独立解读周度数据看板</td></tr>
+        <tr><td>销售顾问</td><td>客户信息整理、车型查询、话术生成、结果核对</td><td>实操演练；用真实（脱敏）线索完成一次完整跟进并通过抽查</td></tr>
+        <tr><td>售后人员</td><td>知识检索、工单摘要、回访辅助、人工升级路径</td><td>场景演练；能判断哪些问题必须转人工</td></tr>
+        <tr><td>行政与运营</td><td>制度查询、文档处理、内容生产与审核流程</td><td>实操演练；完成一份周报/通知初稿并走完审核</td></tr>
+        <tr><td>IT / 系统管理员</td><td>权限配置、接口管理、异常排查、日志审计、知识更新</td><td>运维手册 + 故障演练；能独立完成一次知识文档更新上线</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid c3" style="margin-top:14px;">
+    <div class="card">
+      <h3>配套支持材料</h3>
+      <ul>
+        <li>快速上手指南（一页版，按岗位拆分）</li>
+        <li>典型业务案例集（含正确与错误示范）</li>
+        <li>常见问题 FAQ，持续从问题台账更新</li>
+        <li>短视频教程：每个核心功能 3 分钟内讲完</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>反馈与支持机制</h3>
+      <ul>
+        <li>错误反馈入口内置在工具内，一键附带上下文</li>
+        <li>试点期驻店陪跑 + 每日问题响应时限</li>
+        <li>问题台账公开进度：已修复 / 排期中 / 不予处理及理由</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>采用度追踪</h3>
+      <ul>
+        <li>按门店/岗位统计周活跃与核心功能使用率</li>
+        <li>种子用户先行：每店选 1–2 名顾问打样出单，再横向带动</li>
+        <li>每周一页纸数据给店总：使用情况 + 本周改进了什么</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 指标与复盘 ============ -->
+<section id="metrics">
+  <div class="sec-head">
+    <div class="num">07 · METRICS & REVIEW</div>
+    <h2>指标与复盘</h2>
+    <p class="lede">指标分四类，口径先行：每个指标都写清定义、数据来源、统计周期与责任人。复盘时严格区分<b>模型效果、员工采用、业务结果</b>三层——业务指标的变化不直接当作 AI 的因果收益，需结合基线与对照说明。无真实数据处一律标注"待采集"，不编造收益数字。</p>
+  </div>
+
+  <div class="grid c2">
+    <div class="card">
+      <h3>效率指标</h3>
+      <ul>
+        <li>单次任务处理耗时（试点前基线 vs 试点后，同一口径）</li>
+        <li>文案 / 报告初稿生成时间</li>
+        <li>CRM 重复录入次数（抽样统计）</li>
+        <li>每位员工每周使用次数</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>质量指标</h3>
+      <ul>
+        <li>线索字段提取准确率（人工抽检）</li>
+        <li>知识回答正确率、引用来源准确率</li>
+        <li>人工修改率（AI 输出被改动的比例）</li>
+        <li>业务接口调用成功率</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>采用指标</h3>
+      <ul>
+        <li>周活跃用户数、目标用户覆盖率</li>
+        <li>核心功能使用率（按功能拆分）</li>
+        <li>培训完成率与考核通过率</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>业务指标</h3>
+      <ul>
+        <li>线索跟进及时率、试驾邀约率</li>
+        <li>到店率与成交率（注：受市场与政策影响大，仅作观察项，不单独归因于 AI）</li>
+        <li>售后回访完成率</li>
+        <li>内容生产成本与审核周期</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height:22px"></div>
+  <h3 style="font-size:17px;margin-bottom:6px;">试点复盘模板（可填写）</h3>
+  <p class="small" style="margin-bottom:12px;">试点结束时填写以下模板，生成复盘摘要用于汇报与推广决策。内容仅在本页内生成预览，不上传、不保存。基线与试点后数据在真实项目中以系统记录为准；当前无真实数据，请填"待采集"或注明模拟示例。</p>
+  <div class="demo-box">
+    <div class="demo-body single">
+      <form id="reviewForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="rv-goal">试点目标与范围</label>
+            <textarea id="rv-goal" placeholder="例：试点门店 1 家、销售顾问 12 人，验证线索助手与知识库两个场景（模拟示例）"></textarea>
+          </div>
+          <div>
+            <label class="flabel" for="rv-base">试点前基线</label>
+            <textarea id="rv-base" placeholder="例：线索平均首次响应时长、跟进及时率——待采集"></textarea>
+          </div>
+          <div>
+            <label class="flabel" for="rv-after">试点后数据</label>
+            <textarea id="rv-after" placeholder="与基线同口径填写；无数据填“待采集”"></textarea>
+          </div>
+          <div>
+            <label class="flabel" for="rv-issues">问题与失败案例</label>
+            <textarea id="rv-issues" placeholder="例：知识库对某车型参数回答过期版本；字段提取在方言语音转写上错误率高"></textarea>
+          </div>
+          <div>
+            <label class="flabel" for="rv-cause">根因分析</label>
+            <textarea id="rv-cause" placeholder="区分模型问题 / 知识问题 / 接口问题 / 流程与培训问题"></textarea>
+          </div>
+          <div>
+            <label class="flabel" for="rv-fix">优化措施</label>
+            <textarea id="rv-fix" placeholder="对应每个问题写措施、责任人与完成时间"></textarea>
+          </div>
+          <div class="full">
+            <label class="flabel" for="rv-decision">是否继续推广及理由</label>
+            <select id="rv-decision">
+              <option value="">请选择结论…</option>
+              <option>扩大推广</option>
+              <option>调整后继续试点</option>
+              <option>暂停推广</option>
+            </select>
+            <textarea id="rv-reason" style="margin-top:10px;" placeholder="理由：引用上面的数据与案例说明，不写空话"></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit">生成复盘摘要</button>
+          <button class="btn ghost" type="button" id="rvCopy">复制摘要</button>
+          <button class="btn ghost" type="button" id="rvReset">清空模板</button>
+        </div>
+        <div class="err" id="rvErr">请至少填写「试点目标与范围」后再生成摘要。</div>
+        <div class="summary-out" id="rvOut" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 风险与安全 ============ -->
+<section id="risk">
+  <div class="sec-head">
+    <div class="num">08 · RISK & SECURITY</div>
+    <h2>风险与安全</h2>
+    <p class="lede">风险管理前置到方案阶段：每类风险都对应预防措施、发现机制与应急处理，而不是上线后出事再补。</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>风险</th><th>发生场景</th><th>预防措施</th><th>发现机制</th><th>应急处理</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>客户个人信息与企业敏感数据泄露</td>
+          <td>会话内容发往云端模型；日志明文留存</td>
+          <td>数据分类分级；云端调用前脱敏（手机号、身份证等）；最小权限</td>
+          <td>调用日志审计；敏感字段扫描</td>
+          <td>立即停用相关通道，排查数据范围，按企业制度上报</td>
+        </tr>
+        <tr>
+          <td>越权访问与门店数据串看</td>
+          <td>顾问查到其他门店客户；制度文档无差别开放</td>
+          <td>角色授权 + 门店数据隔离；文档按等级授权</td>
+          <td>权限变更审计；异常查询告警</td>
+          <td>回收权限，追溯访问记录</td>
+        </tr>
+        <tr>
+          <td>模型幻觉与错误报价</td>
+          <td>编造车型参数、优惠政策、库存信息</td>
+          <td>答案强制引用来源；价格/库存只走业务系统实时查询；无依据不回答</td>
+          <td>用户反馈入口；定期抽检问答记录</td>
+          <td>下线问题答案，修正知识库并复检同类问题</td>
+        </tr>
+        <tr>
+          <td>知识过期（政策/版本失效）</td>
+          <td>旧版销售政策仍被引用</td>
+          <td>文档带版本号与生效时间；到期自动提醒复核</td>
+          <td>文档新鲜度看板</td>
+          <td>标记失效文档并全量替换索引</td>
+        </tr>
+        <tr>
+          <td>Prompt 注入与恶意文档</td>
+          <td>客户消息或上传文档中藏指令，诱导模型越权输出</td>
+          <td>输入过滤；工具调用白名单；文档入库前审核</td>
+          <td>异常输出监控；红队测试用例</td>
+          <td>隔离来源文档，收紧工具权限</td>
+        </tr>
+        <tr>
+          <td>接口超时、限流与重复写入</td>
+          <td>CRM 接口不稳定导致跟进记录丢失或重复</td>
+          <td>幂等键、失败重试与退避、写操作人工确认</td>
+          <td>接口成功率监控与告警</td>
+          <td>降级为只读/摘要模式，人工补录并核对</td>
+        </tr>
+        <tr>
+          <td>成本失控</td>
+          <td>调用量激增或长上下文滥用</td>
+          <td>按场景设调用配额与模型分级（简单任务用小模型）</td>
+          <td>成本监控看板，按门店/场景拆分</td>
+          <td>触发配额熔断，复盘异常调用来源</td>
+        </tr>
+        <tr>
+          <td>外部平台授权与合规</td>
+          <td>未经授权抓取第三方车辆/线索平台数据</td>
+          <td>只用官方授权接口；签约前核对服务条款与商业使用许可</td>
+          <td>接口授权清单定期复核</td>
+          <td>停用未授权数据源，切换合规来源</td>
+        </tr>
+        <tr>
+          <td>服务不可用</td>
+          <td>模型服务或网络故障，门店业务停摆</td>
+          <td>多供应商容灾切换；本地缓存常用知识；明确降级路径</td>
+          <td>可用性监控（探活 + 告警）</td>
+          <td>切备用模型/通道，业务回退到原人工流程</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 9 在线演示 ============ -->
+<section id="demo">
+  <div class="sec-head">
+    <div class="num">09 · LIVE DEMOS</div>
+    <h2>在线演示</h2>
+    <p class="lede">两个 Demo 对应阶段二 PoC 的核心验证对象：Demo A 验证结构化提取与话术生成的输出规范，Demo B 验证知识问答的引用溯源与无答案处理。均为前端本地模拟实现，使用模拟数据，不连接真实 CRM 与真实模型。</p>
+  </div>
+
+  <!-- Demo A -->
+  <div class="demo-box" id="demoA">
+    <div class="demo-head">
+      <h3>Demo A · AI 销售线索助手</h3>
+      <span class="mode-badge">模拟模式 · 本地规则提取</span>
+    </div>
+    <div class="demo-body">
+      <div>
+        <label class="flabel">选择模拟客户咨询，或在下方自定义输入</label>
+        <div class="sample-btns" id="leadSamples"></div>
+        <textarea id="leadInput" rows="7" placeholder="粘贴一段客户咨询原文，例如：客户在企业微信上说了什么、留资备注写了什么……"></textarea>
+        <div class="btn-row">
+          <button class="btn" id="leadRun" type="button">生成结构化分析</button>
+          <button class="btn ghost" id="leadClear" type="button">清空输入</button>
+        </div>
+        <div class="err" id="leadErr">请先选择一条模拟咨询，或输入客户咨询文本后再分析。</div>
+        <p class="small" style="margin-top:12px;">其中话术生成对应「企业微信私域 AI 话术助手」：正式产品中，销售顾问在企业微信侧边栏按客户所处阶段生成跟进、邀约与战败激活话术，人工确认后发送，本 Demo 为其话术生成环节的模拟演示。对应验收指标：字段提取准确率（人工抽检）、顾问单次整理耗时。此处意向等级为规则辅助判断，<b>不写入、也不等同于 CRM 正式线索状态</b>。</p>
+      </div>
+      <div class="result" id="leadResult" aria-live="polite">
+        <div class="empty">分析结果将显示在这里：结构化需求、意向判断及依据、下一步建议、跟进话术与需人工确认事项。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+
+  <!-- Demo B -->
+  <div class="demo-box" id="demoB">
+    <div class="demo-head">
+      <h3>Demo B · 车型与销售知识助手</h3>
+      <span class="mode-badge">模拟检索 · 关键词匹配，非生产级向量 RAG</span>
+    </div>
+    <div class="demo-body">
+      <div>
+        <label class="flabel">试着问一个问题</label>
+        <div class="sample-btns" id="kbQuestions"></div>
+        <input type="text" id="kbInput" placeholder="例如：曜驰 X7 2.0T 的油耗和动力参数是多少？" />
+        <div class="btn-row">
+          <button class="btn" id="kbRun" type="button">检索并回答</button>
+          <button class="btn ghost" id="kbClear" type="button">清空</button>
+        </div>
+        <div class="err" id="kbErr">请先输入问题，或点击上方示例问题。</div>
+        <p class="small" style="margin-top:12px;">本原型在页面内置的 <b>8 份示例文档</b>上做关键词匹配演示检索流程（正式方案使用 Embedding + 向量索引 + 重排，见 5.3）。价格、库存、优惠不在知识库范围内，应查业务系统——试着问"曜驰 X7 现在优惠多少"看它如何处理。</p>
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;font-size:13.5px;font-weight:600;">查看内置示例文档清单</summary>
+          <ul class="small" id="kbDocList" style="margin-top:8px;"></ul>
+        </details>
+      </div>
+      <div class="result" id="kbResult" aria-live="polite">
+        <div class="empty">回答将显示在这里，并附引用来源（文档名称、版本与匹配片段）。知识库没有可靠依据的问题会明确提示无法确认。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>辉达汽车集团 AI 数字化落地实施方案</b> · 方案展示页</p>
+    <p>本方案根据公开信息及汽车经销商行业常见业务场景设计，实际系统、流程与接口情况需通过项目调研确认；文中客户、业务数据均为模拟示例，车型品牌「曜驰」及 X7、M9 等型号为虚构示例命名，不代表集团内部事实，亦不构成已部署或收益承诺。所有候选技术均为备选，最终选型以 PoC 测试结果为准。</p>
+    <p style="margin-top:10px;">章节：项目总览 · 业务场景 · 技术架构 · AI 应用方案 · 实施交付 · 培训推广 · 指标与复盘 · 风险与安全 · 在线演示</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="返回顶部">↑<button class="totop" id="toTop" type="button" aria-label="返回顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 通用：返回顶部 / 目录高亮 ---------- */
+  var toTop = $("toTop");
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  var tocLinks = document.querySelectorAll("#toc a");
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        tocLinks.forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+        });
+      }
+    });
+  }, {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll("main section[id]").forEach(function(s){ secObs.observe(s); });
+
+  function copyText(text, btn, doneLabel){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = doneLabel || "已复制";
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ================= Demo A：销售线索助手（本地规则提取 · 模拟模式） ================= */
+  var leadSamples = [
+    { name:"样例 1 · 高意向置换客户", text:"你好，我看中了你们店的曜驰 X7，想问一下 2.0T 四驱版落地大概多少钱？我预算 30 万左右，现在开一辆旧的 CR-V 想置换，这个月内就想定下来。周末有空去店里试驾，顺便看看置换补贴怎么算。" },
+    { name:"样例 2 · 对比观望型客户", text:"在看 15 万左右的家用 SUV，主要接送孩子上下学，要空间大、省油一点。曜驰 M9 和另外两个牌子都在考虑，还没想好。M9 混动版油耗怎么样？先了解一下，过段时间再说吧。" },
+    { name:"样例 3 · 售后咨询混入", text:"问一下，我去年买的车首保做过了吗？保养还剩几次？另外随便问问，新款 X7 什么时候上市，不急，看看再说。" },
+    { name:"样例 4 · 战败回访线索", text:"之前在你们店看过曜驰 X7，后来去邻市买了别的牌子，其实有点后悔。想问问 X7 现在还有没有现车？另外家里老人也想换台车，预算 20 万以内，自动挡、好开就行。" }
+  ];
+  var leadInput = $("leadInput"), leadResult = $("leadResult"), leadErr = $("leadErr"), leadRun = $("leadRun");
+  var sampleWrap = $("leadSamples");
+  leadSamples.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sbtn"; b.textContent = s.name;
+    b.addEventListener("click", function(){
+      leadInput.value = s.text;
+      sampleWrap.querySelectorAll(".sbtn").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      leadErr.classList.remove("show");
+    });
+    sampleWrap.appendChild(b);
+  });
+  $("leadClear").addEventListener("click", function(){
+    leadInput.value = "";
+    sampleWrap.querySelectorAll(".sbtn").forEach(function(x){ x.classList.remove("on"); });
+    leadErr.classList.remove("show");
+    leadResult.innerHTML = '<div class="empty">分析结果将显示在这里：结构化需求、意向判断及依据、下一步建议、跟进话术与需人工确认事项。</div>';
+  });
+
+  function analyzeLead(text){
+    var t = text;
+    var r = { budget:null, models:[], timeline:null, needs:[], concerns:[], tradeIn:false, testDrive:false, afterSale:false };
+    var m;
+    if(m = t.match(/(\d{2,3})\s*万\s*(左右|上下|以内|预算)?/)){ r.budget = "约 " + m[1] + " 万元" + (m[2]==="以内" ? "以内" : ""); }
+    else if(/预算/.test(t) && (m = t.match(/预算[^，。,；;]{0,8}/))){ r.budget = m[0]; }
+    [["曜驰 X7","曜驰 X7"],["X7","曜驰 X7"],["曜驰 M9","曜驰 M9"],["M9","曜驰 M9"]].forEach(function(pair){
+      if(t.indexOf(pair[0]) >= 0 && r.models.indexOf(pair[1]) < 0) r.models.push(pair[1]);
+    });
+    if(/这个月|本月内|本月|月底/.test(t)) r.timeline = "本月内（明确）";
+    else if(/下个月/.test(t)) r.timeline = "下个月";
+    else if(/周末|这周|本周/.test(t)) r.timeline = "近期（本周内）";
+    else if(/过段时间|不急|看看再说|再说吧|先了解/.test(t)) r.timeline = "不明确 · 观望中";
+    if(/接送孩子|孩子|家庭|家用/.test(t)) r.needs.push("家庭用车（接送孩子/家用出行）");
+    if(/空间大|空间/.test(t)) r.needs.push("注重空间");
+    if(/省油|油耗/.test(t)) r.needs.push("注重燃油经济性");
+    if(/四驱/.test(t)) r.needs.push("四驱版本");
+    if(/老人|长辈/.test(t)) r.needs.push("长辈用车，易操作优先");
+    if(/自动挡/.test(t)) r.needs.push("自动挡");
+    if(/置换|旧车|换车/.test(t)){ r.tradeIn = true; r.needs.push("有置换需求"); }
+    if(/试驾/.test(t)) r.testDrive = true;
+    if(/首保|保养|维修|工单/.test(t)) r.afterSale = true;
+    if(/落地|多少钱|价格|报价/.test(t)) r.concerns.push("价格与落地成本");
+    if(/置换补贴|补贴/.test(t)) r.concerns.push("置换补贴政策");
+    if(/油耗/.test(t)) r.concerns.push("油耗表现");
+    if(/现车|库存|有车吗|有没有车/.test(t)) r.concerns.push("库存与现车情况");
+    if(/首保|保养/.test(t)) r.concerns.push("保养政策（售后类问题）");
+    if(/上市/.test(t)) r.concerns.push("新款上市时间");
+
+    /* 意向评分：规则可解释 */
+    var score = 0, evidence = [];
+    if(r.budget){ score += 2; evidence.push("给出了明确预算：" + r.budget); }
+    if(r.timeline === "本月内（明确）"){ score += 2; evidence.push("购车时间明确在本月内"); }
+    if(r.timeline === "近期（本周内）"){ score += 1; evidence.push("近期有到店/行动安排"); }
+    if(r.models.length){ score += 1; evidence.push("已锁定具体车型：" + r.models.join("、")); }
+    if(r.testDrive){ score += 2; evidence.push("明确提出试驾意愿"); }
+    if(r.tradeIn){ score += 1; evidence.push("有旧车置换，决策链较短"); }
+    if(/落地/.test(t)){ score += 1; evidence.push("主动询问落地价，进入价格阶段"); }
+    if(/过段时间|不急|看看再说|再说吧/.test(t)){ score -= 2; evidence.push("出现观望表述（不急/再看看），需培育"); }
+    if(/还没想好|考虑|对比|另外/.test(t) && r.models.length){ score -= 1; evidence.push("仍在多品牌对比中，未做决定"); }
+    if(r.afterSale && !r.budget && !r.testDrive){ score -= 1; evidence.push("咨询以售后问题为主，购车信号弱"); }
+    var level, levelClass;
+    if(score >= 5){ level = "高意向（建议 A 级跟进）"; levelClass = "hi"; }
+    else if(score >= 2){ level = "中意向（建议 B 级培育跟进）"; levelClass = "mid"; }
+    else { level = "低意向 / 待培育（建议 C 级长周期维护）"; levelClass = "lo"; }
+
+    var steps = [];
+    if(r.testDrive) steps.push("24 小时内确认试驾时间，提前预留对应配置试驾车，并发送到店路线与停车指引");
+    if(r.tradeIn) steps.push("邀约到店做旧车免费评估，评估结果与置换补贴一并书面告知（金额以评估为准）");
+    if(r.concerns.indexOf("库存与现车情况") >= 0) steps.push("先查 DMS 实时库存再回复客户，无现车时同步给出订车周期，不口头承诺");
+    if(levelClass === "mid") steps.push("发送车型对比资料与车主口碑内容，3 天后以新问题（非催促）再次触达");
+    if(levelClass === "lo") steps.push("纳入长周期培育名单，以保养/活动信息轻触达，不高频打扰");
+    if(r.afterSale) steps.push("售后问题转售后顾问确认保养记录后回复，不与购车跟进混在同一条话术里");
+    if(!steps.length) steps.push("先补齐预算、车型、时间三要素再定跟进节奏");
+
+    var scriptParts = [];
+    scriptParts.push("您好，我是辉达汽车的销售顾问。");
+    if(r.models.length) scriptParts.push("看到您在关注" + r.models.join("和") + "，");
+    if(r.budget) scriptParts.push("预算在" + r.budget.replace(/^约 /,"") + "这个区间是完全够得着的。");
+    if(r.tradeIn) scriptParts.push("您置换的话，我可以先帮您把旧车做个免费评估，评估价和置换补贴一起算给您，心里先有个数；");
+    if(r.testDrive) scriptParts.push("这周末店里正好有试驾车，我帮您留一个时段，您过来开一圈再决定，不耽误事。");
+    else if(levelClass !== "lo") scriptParts.push("我先把配置和费用明细整理成一份清单发您，您慢慢看，有问题随时问我。");
+    else scriptParts.push("不着急，我先把资料发您，您有空的时候看看，有任何用车问题都可以直接问我。");
+    var script = scriptParts.join("");
+
+    var confirms = [
+      "落地价、优惠与金融政策须以店内现行报价为准，话术中不出现未经确认的数字",
+      "意向等级为 AI 规则辅助判断，须由销售顾问复核后再录入 CRM"
+    ];
+    if(r.tradeIn) confirms.push("置换补贴金额须经旧车评估后确认，不得提前口头承诺");
+    if(r.concerns.indexOf("库存与现车情况") >= 0) confirms.push("现车情况须查 DMS 实时库存确认后再答复客户");
+
+    return { r:r, score:score, evidence:evidence, level:level, levelClass:levelClass, steps:steps, script:script, confirms:confirms };
+  }
+
+  var lastLeadText = "";
+  leadRun.addEventListener("click", function(){
+    var text = leadInput.value.trim();
+    if(!text){ leadErr.classList.add("show"); leadInput.focus(); return; }
+    leadErr.classList.remove("show");
+    leadRun.disabled = true;
+    leadResult.innerHTML = '<div class="empty"><span class="spinner"></span>正在按规则提取结构化字段…（模拟处理）</div>';
+    setTimeout(function(){
+      var a = analyzeLead(text);
+      var r = a.r;
+      var html = "";
+      html += '<dl class="kv">';
+      html += '<dt>意向车型</dt><dd>' + (r.models.length ? esc(r.models.join("、")) : "未明确（需追问）") + '</dd>';
+      html += '<dt>预算</dt><dd>' + (r.budget ? esc(r.budget) : "未提及（需追问）") + '</dd>';
+      html += '<dt>购车时间</dt><dd>' + (r.timeline ? esc(r.timeline) : "未提及（需追问）") + '</dd>';
+      html += '<dt>用车需求</dt><dd>' + (r.needs.length ? esc(r.needs.join("；")) : "未提取到明确需求") + '</dd>';
+      html += '<dt>关注问题</dt><dd>' + (r.concerns.length ? esc(r.concerns.join("；")) : "未提取到明确问题") + '</dd>';
+      html += '</dl>';
+      html += '<h4>意向判断 <span class="pill ' + a.levelClass + '">' + esc(a.level) + '</span></h4>';
+      html += '<p class="small">判断依据（规则命中项，可解释、可复核）：</p><ul>';
+      a.evidence.forEach(function(e){ html += '<li>' + esc(e) + '</li>'; });
+      if(!a.evidence.length) html += '<li>未命中明确意向信号，建议先补齐信息</li>';
+      html += '</ul>';
+      html += '<h4>下一步建议</h4><ul>';
+      a.steps.forEach(function(s){ html += '<li>' + esc(s) + '</li>'; });
+      html += '</ul>';
+      html += '<h4>跟进话术（草稿，发送前请顾问核对）</h4><div class="script-box">' + esc(a.script) + '</div>';
+      html += '<h4>需人工确认事项</h4><ul>';
+      a.confirms.forEach(function(c){ html += '<li>' + esc(c) + '</li>'; });
+      html += '</ul>';
+      html += '<div class="btn-row"><button class="btn ghost" type="button" id="leadCopy">复制分析结果</button></div>';
+      html += '<p class="small" style="margin-top:10px;">模拟模式：本地规则提取，未接入真实模型与 CRM；客户内容为模拟数据。</p>';
+      leadResult.innerHTML = html;
+      lastLeadText =
+        "【AI 销售线索分析 · 模拟模式】\n" +
+        "意向车型：" + (r.models.join("、") || "未明确") + "\n" +
+        "预算：" + (r.budget || "未提及") + "\n" +
+        "购车时间：" + (r.timeline || "未提及") + "\n" +
+        "用车需求：" + (r.needs.join("；") || "未提取到") + "\n" +
+        "关注问题：" + (r.concerns.join("；") || "未提取到") + "\n" +
+        "意向判断：" + a.level + "\n依据：" + a.evidence.join("；") + "\n" +
+        "下一步建议：" + a.steps.join("；") + "\n" +
+        "跟进话术：" + a.script + "\n" +
+        "需人工确认：" + a.confirms.join("；");
+      $("leadCopy").addEventListener("click", function(){ copyText(lastLeadText, this); });
+      leadRun.disabled = false;
+    }, 650);
+  });
+
+  /* ================= Demo B：知识助手（关键词模拟检索） ================= */
+  var kbDocs = [
+    { title:"曜驰 X7 车型参数手册", ver:"v2.3", date:"2026-03-01", scope:"曜驰 X7 全系",
+      kw:["参数","动力","油耗","2.0t","扭矩","功率","尺寸","轴距","发动机","马力"],
+      answer:"曜驰 X7 2.0T 车型：最大功率 192kW，峰值扭矩 400N·m，匹配 8AT 变速箱；WLTC 综合油耗 8.1L/100km（两驱版）。车身尺寸 4780×1930×1690mm，轴距 2800mm。以上为示例文档中的参数，正式报价与配置以厂家最新公告为准。",
+      snippet:"2.0T 发动机最大功率 192kW、峰值扭矩 400N·m……WLTC 综合油耗 8.1L/100km（两驱版），轴距 2800mm。" },
+    { title:"曜驰 M9 产品卖点与参数", ver:"v1.8", date:"2026-02-15", scope:"曜驰 M9 全系",
+      kw:["m9","七座","大空间","混动","参数","油耗","卖点","家用"],
+      answer:"曜驰 M9 定位家庭七座 SUV：轴距 2900mm，2+2+3 座椅布局；1.5T 混动系统 WLTC 综合油耗 5.9L/100km。核心卖点为三排可用空间、混动低油耗与全系标配 L2 级驾驶辅助（示例文档口径）。",
+      snippet:"轴距 2900mm，2+2+3 布局……1.5T 混动 WLTC 综合油耗 5.9L/100km，全系标配 L2 级驾驶辅助。" },
+    { title:"异议处理话术：价格异议", ver:"v1.5", date:"2026-01-20", scope:"全系车型销售场景",
+      kw:["价格贵","太贵","便宜","异议","话术","回复","砍价","贵了"],
+      answer:"价格异议标准处理：先认同感受，再拆解价值（配置、质保、用车成本），最后给出可核实的下一步（如费用明细清单、试驾对比）。禁止承诺未经确认的优惠幅度；如客户要求具体让价，回复口径为『我帮您按现行政策核算一份明细，确认后第一时间发您』。",
+      snippet:"先认同、再拆解价值、最后给可核实的下一步……禁止承诺未经确认的优惠幅度。" },
+    { title:"竞品对比要点：X7 与同级车型", ver:"v2.0", date:"2026-03-05", scope:"曜驰 X7 销售场景",
+      kw:["竞品","对比","区别","哪个好","优势","比较","同级"],
+      answer:"对比口径（示例文档）：X7 的差异化在动力总成（2.0T+8AT）、轴距与二排空间、以及整车质保政策。对比时只讲可查证的参数与政策，不贬损竞品，不引用未经证实的竞品数据。",
+      snippet:"差异化在动力总成、轴距与二排空间、整车质保政策……只讲可查证的参数与政策，不贬损竞品。" },
+    { title:"试驾流程与规范", ver:"v3.0", date:"2026-02-01", scope:"全门店销售流程",
+      kw:["试驾","准备","流程","证件","预约","路线","驾照"],
+      answer:"试驾标准流程：①提前预约并确认车型与时段；②客户须持有效驾驶证（驾龄满 1 年），签署试驾协议；③顾问陪同走既定路线（市区+快速路混合，约 20 分钟）；④试驾后记录客户反馈并录入 CRM。未成年人及无证人员不得试驾。",
+      snippet:"持有效驾驶证（驾龄满 1 年）并签署试驾协议……顾问陪同既定路线约 20 分钟，试驾后记录反馈录入 CRM。" },
+    { title:"首保与保养政策说明", ver:"v1.9", date:"2026-01-10", scope:"售后服务",
+      kw:["首保","保养","免费","公里","周期","机油","售后"],
+      answer:"首保政策（示例文档口径）：购车后 6 个月或 5000 公里（先到为准）内享免费首保一次；常规保养周期为 7500 公里或 6 个月。具体以随车保养手册与门店售后确认为准，涉及费用的承诺须经售后顾问核实。",
+      snippet:"6 个月或 5000 公里（先到为准）免费首保一次……常规保养周期 7500 公里或 6 个月。" },
+    { title:"二手车评估作业流程", ver:"v1.4", date:"2025-12-18", scope:"二手车业务",
+      kw:["二手车","评估","流程","资料","检测","收购","置换评估"],
+      answer:"评估流程：资料核验（行驶证、登记证、保险与维保记录）→ 静态检测（外观、内饰、结构件）→ 动态路试 → 形成评估报告初稿。AI 仅辅助资料整理与报告初稿，最终估值与车况结论由持证评估师签字确认。",
+      snippet:"资料核验 → 静态检测 → 动态路试 → 评估报告初稿……最终估值由持证评估师签字确认。" },
+    { title:"费用报销制度（摘要）", ver:"v4.1", date:"2026-01-01", scope:"内部制度 · 访问等级 L2（行政/财务/管理层）",
+      kw:["报销","差旅","制度","审批","费用","标准","住宿"],
+      answer:"报销要点（摘要）：差旅住宿与交通按职级标准执行，发票须与行程一致，提交后经直属主管与财务两级审批。本制度文档访问等级为 L2，正式系统中仅对行政、财务与管理层角色开放——此为示例，演示按角色分级授权。",
+      snippet:"发票须与行程一致……经直属主管与财务两级审批；文档访问等级 L2。" }
+  ];
+  var kbQuestions = [
+    "曜驰 X7 2.0T 的动力参数是多少？",
+    "客户说价格太贵，应该怎么回复？",
+    "试驾前需要准备什么？",
+    "首保免费吗？多少公里做？",
+    "曜驰 X7 现在优惠多少钱？",
+    "曜驰 X7 的电池质保是几年？"
+  ];
+  var kbInput = $("kbInput"), kbResult = $("kbResult"), kbErr = $("kbErr");
+  var qWrap = $("kbQuestions");
+  kbQuestions.forEach(function(q){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sbtn"; b.textContent = q;
+    b.addEventListener("click", function(){
+      kbInput.value = q;
+      qWrap.querySelectorAll(".sbtn").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      kbErr.classList.remove("show");
+      runKb();
+    });
+    qWrap.appendChild(b);
+  });
+  var docList = $("kbDocList");
+  kbDocs.forEach(function(d){
+    var li = document.createElement("li");
+    li.textContent = "《" + d.title + "》 " + d.ver + " · 生效 " + d.date + " · 适用：" + d.scope;
+    docList.appendChild(li);
+  });
+  $("kbClear").addEventListener("click", function(){
+    kbInput.value = "";
+    qWrap.querySelectorAll(".sbtn").forEach(function(x){ x.classList.remove("on"); });
+    kbErr.classList.remove("show");
+    kbResult.innerHTML = '<div class="empty">回答将显示在这里，并附引用来源（文档名称、版本与匹配片段）。知识库没有可靠依据的问题会明确提示无法确认。</div>';
+  });
+  kbInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ runKb(); } });
+  $("kbRun").addEventListener("click", runKb);
+
+  function kbSearch(q){
+    var query = q.toLowerCase();
+    var scored = kbDocs.map(function(d){
+      var score = 0;
+      d.kw.forEach(function(k){ if(query.indexOf(k) >= 0) score += 3; });
+      if(query.indexOf(d.title.toLowerCase().slice(0,4)) >= 0) score += 1;
+      /* 二元分词兜底 */
+      var grams = 0;
+      for(var i = 0; i + 1 < query.length; i++){
+        var g = query.substr(i, 2);
+        if(d.snippet.toLowerCase().indexOf(g) >= 0) grams++;
+      }
+      score += Math.min(grams, 4) * 0.5;
+      return { doc:d, score:score };
+    }).filter(function(x){ return x.score >= 3; });
+    scored.sort(function(a,b){ return b.score - a.score; });
+    return scored.slice(0, 2);
+  }
+
+  function runKb(){
+    var q = kbInput.value.trim();
+    if(!q){ kbErr.classList.add("show"); kbInput.focus(); return; }
+    kbErr.classList.remove("show");
+    var btn = $("kbRun"); btn.disabled = true;
+    kbResult.innerHTML = '<div class="empty"><span class="spinner"></span>正在检索示例知识库…（模拟检索）</div>';
+    setTimeout(function(){
+      btn.disabled = false;
+      /* 实时业务数据边界：价格/优惠/库存不走知识库 */
+      if(/优惠|多少钱|现价|落地价|库存|现车|有现货/.test(q) && !/话术|回复|怎么说|异议/.test(q)){
+        kbResult.innerHTML =
+          '<div class="noans">无法确认：价格、优惠与库存属于实时业务数据，不在知识库范围内。</div>' +
+          '<p class="small" style="margin-top:10px;">按方案设计，此类问题应通过业务集成层实时查询 CRM/DMS 后答复，并标注数据时间；知识库与模型记忆都不得给出此类数字。这正是架构中「知识检索 ≠ 实时业务查询」的边界演示。</p>';
+        return;
+      }
+      var hits = kbSearch(q);
+      if(!hits.length){
+        kbResult.innerHTML =
+          '<div class="noans">无法确认：示例知识库中未检索到可靠资料。</div>' +
+          '<p class="small" style="margin-top:10px;">按方案红线，检索不到依据时明确提示无法确认，不编造答案。正式系统中，此类问题会被记录进「无答案问题清单」，作为知识库补录与版本更新的输入（对应验收指标：无答案处理能力、知识回答正确率）。</p>';
+        return;
+      }
+      var html = '<div class="script-box">' + esc(hits[0].doc.answer) + '</div>';
+      html += '<h4 style="font-size:14px;margin:14px 0 4px;color:var(--accent-ink);">引用来源</h4>';
+      hits.forEach(function(h){
+        html += '<div class="cite"><div class="ct">《' + esc(h.doc.title) + '》</div>' +
+          '<div class="cm">' + esc(h.doc.ver) + ' · 生效 ' + esc(h.doc.date) + ' · 适用：' + esc(h.doc.scope) + ' · 匹配分 ' + h.score.toFixed(1) + '</div>' +
+          '<div class="cc">“' + esc(h.doc.snippet) + '”</div></div>';
+      });
+      html += '<p class="small" style="margin-top:10px;">模拟检索说明：本原型为关键词匹配，未使用 Embedding 与向量数据库；正式方案流程见 5.3（解析→分段→Embedding→向量索引→重排→带引用生成）。</p>';
+      kbResult.innerHTML = html;
+    }, 550);
+  }
+
+  /* ================= 试点复盘模板 ================= */
+  var rvOut = $("rvOut"), rvErr = $("rvErr"), lastReview = "";
+  function rvVal(id){ return $(id).value.trim(); }
+  $("reviewForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!rvVal("rv-goal")){ rvErr.classList.add("show"); $("rv-goal").focus(); return; }
+    rvErr.classList.remove("show");
+    var decision = $("rv-decision").value || "（未选择）";
+    lastReview =
+      "【试点复盘摘要】\n" +
+      "一、试点目标与范围\n" + rvVal("rv-goal") + "\n\n" +
+      "二、试点前基线\n" + (rvVal("rv-base") || "待采集") + "\n\n" +
+      "三、试点后数据\n" + (rvVal("rv-after") || "待采集") + "\n\n" +
+      "四、问题与失败案例\n" + (rvVal("rv-issues") || "（未填写）") + "\n\n" +
+      "五、根因分析\n" + (rvVal("rv-cause") || "（未填写）") + "\n\n" +
+      "六、优化措施\n" + (rvVal("rv-fix") || "（未填写）") + "\n\n" +
+      "七、推广结论：" + decision + "\n理由：" + (rvVal("rv-reason") || "（未填写）") + "\n\n" +
+      "注：业务结果与模型效果、员工采用情况分开评价，不将相关变化直接归因于 AI。";
+    rvOut.textContent = lastReview;
+    rvOut.classList.add("show");
+    rvOut.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  $("rvCopy").addEventListener("click", function(){
+    if(!lastReview){
+      rvErr.textContent = "请先点「生成复盘摘要」，再复制。";
+      rvErr.classList.add("show");
+      return;
+    }
+    rvErr.classList.remove("show");
+    copyText(lastReview, this);
+  });
+  $("rvReset").addEventListener("click", function(){
+    ["rv-goal","rv-base","rv-after","rv-issues","rv-cause","rv-fix","rv-reason"].forEach(function(id){ $(id).value = ""; });
+    $("rv-decision").value = "";
+    lastReview = "";
+    rvOut.classList.remove("show");
+    rvErr.classList.remove("show");
+  });
+})();
+</script>
+
+</body>
+</html>
