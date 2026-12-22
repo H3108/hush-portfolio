@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: '22'
       - name: Build
-        run: node build.mjs
+        run: node build.mjs --export
       - name: Deploy to eu via rsync
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}

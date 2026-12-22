@@ -1,0 +1,35 @@
+{
+  "id": "portfolio",
+  "visibility": "published",
+  "order": 95,
+  "name": "Hush 作品集",
+  "alias": "个人网站",
+  "category": "product",
+  "format": "web",
+  "release": "public",
+  "status": "线上产品",
+  "tagline": "以 GitHub 为源、推送即上线的个人作品集。",
+  "description": "本站本身：项目资料以结构化 JSON 管理，Node 构建生成静态页面，GitHub Actions 自动构建并部署到欧洲服务器。带本地可视化管理后台，可从 GitHub 仓库和本机目录导入项目草稿。",
+  "role": "产品设计 · 前端开发 · 部署自动化",
+  "tags": [
+    "Node.js",
+    "静态站",
+    "GitHub Actions",
+    "自动部署"
+  ],
+  "tone": "slate",
+  "homepage": "https://hush7.online",
+  "repository": "https://github.com/H3108/hush-portfolio",
+  "screenshots": [],
+  "updated": "2026-12-22",
+  "highlights": [
+    [
+      "推送即上线",
+      "改项目资料后 push 到 GitHub，Actions 自动构建并 rsync 部署，服务器零手工操作。"
+    ],
+    [
+      "可视化管理",
+      "本地后台新建/编辑项目、调整截图顺序、从 GitHub 与本机目录导入草稿。"
+    ]
+  ]
+}
