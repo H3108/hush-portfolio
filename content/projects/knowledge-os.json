@@ -1,0 +1,39 @@
+{
+  "id": "knowledge-os",
+  "visibility": "published",
+  "order": 150,
+  "name": "Personal Knowledge OS",
+  "alias": "个人知识操作系统",
+  "category": "agent",
+  "format": "engineering",
+  "release": "public",
+  "status": "开源项目",
+  "tagline": "本地优先的个人知识库与最小 RAG 管线。",
+  "description": "Local-first 个人知识操作系统：Markdown 解析与切分、OpenAI 兼容 embedding、SQLite 向量存储、余弦相似度 top-k 检索。数据不出本机，管线每一环都可单独替换与验证，是理解 RAG 全链路的最小完整实现。",
+  "role": "系统设计 · RAG 管线 · 本地部署",
+  "tags": [
+    "RAG",
+    "Embedding",
+    "SQLite",
+    "向量检索",
+    "Local-first"
+  ],
+  "tone": "teal",
+  "repository": "https://github.com/H3108/hush-personal-knowledge-os",
+  "screenshots": [],
+  "updated": "2026-12-22",
+  "highlights": [
+    [
+      "最小完整 RAG",
+      "解析、切分、向量化、存储、检索五环齐全，无黑盒框架，逐环可测。"
+    ],
+    [
+      "本地优先",
+      "知识数据只存本机 SQLite，embedding 接口可切换本地或云端模型。"
+    ],
+    [
+      "学习导向",
+      "为吃透 RAG 原理而建：chunk 策略、向量维度、top-k 参数都可实验对比。"
+    ]
+  ]
+}

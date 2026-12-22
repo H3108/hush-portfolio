@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fafafa">
   <title>a-share-quant — Hush</title>
-  <meta name="description" content="个人 A 股量化研究系统，涵盖研究数据管道、策略实验和模拟盘，为持续探索量化策略建立基础。">
+  <meta name="description" content="个人 A 股量化研究与模拟交易系统：行情数据管道、因子研究与错题本、策略注册与真值链验证、PaperLab 模拟盘、只读观察 console。核心原则是新模块必须用实验证明提高了最终净收益或风险调整收益，否则不进生产；实盘通道 fail-closed，未达标不开。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="a-share-quant — Hush">
-  <meta property="og:description" content="个人 A 股量化研究系统，涵盖研究数据管道、策略实验和模拟盘，为持续探索量化策略建立基础。">
+  <meta property="og:description" content="个人 A 股量化研究与模拟交易系统：行情数据管道、因子研究与错题本、策略注册与真值链验证、PaperLab 模拟盘、只读观察 console。核心原则是新模块必须用实验证明提高了最终净收益或风险调整收益，否则不进生产；实盘通道 fail-closed，未达标不开。">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -22,12 +22,16 @@
     </nav>
   </header>
   <main id="main">
-    <article class="container detail"><a class="back-link" href="../projects.html"><span class="direction-icon direction-left" aria-hidden="true"></span> 全部作品</a><header class="detail-header"><div><div class="detail-kicker"><span class="eyebrow">系统与研究</span><span class="status status-unconfirmed">研究项目</span></div><h1>a-share-quant<span class="heading-dot">.</span></h1><p class="detail-tagline">串联 A 股量化研究的数据与实验流程。</p></div></header>
+    <article class="container detail"><a class="back-link" href="../projects.html"><span class="direction-icon direction-left" aria-hidden="true"></span> 全部作品</a><header class="detail-header"><div><div class="detail-kicker"><span class="eyebrow">系统与研究</span><span class="status status-unconfirmed">研究项目</span></div><h1>a-share-quant<span class="heading-dot">.</span></h1><p class="detail-tagline">从数据管道、因子研究到模拟盘的 A 股量化全流程系统。</p></div></header>
     
-    <div class="detail-overview"><div><p class="eyebrow">MY ROLE</p><h2>研究系统 · 数据管道</h2><div class="tags"><span>量化研究</span><span>数据管道</span><span>模拟盘</span></div></div><div><p class="eyebrow">OVERVIEW</p><p class="overview-text">个人 A 股量化研究系统，涵盖研究数据管道、策略实验和模拟盘，为持续探索量化策略建立基础。</p></div></div>
+    <div class="detail-overview"><div><p class="eyebrow">MY ROLE</p><h2>系统架构 · 数据管道 · 策略研究 · 模拟盘</h2><div class="tags"><span>Python</span><span>Qlib</span><span>因子研究</span><span>模拟盘</span><span>PIT 防未来数据</span><span>数据治理</span></div></div><div><p class="eyebrow">OVERVIEW</p><p class="overview-text">量化系统最容易自欺：未来数据偷看、回测过拟合、幸存者偏差。系统从数据层开始防：PIT（point-in-time）常驻回归测试拦截策略改动引入的未来数据，因子错题本记录每个失效因子的死因与证据，策略注册表与真值链验证保证结论可追溯。</p><p class="overview-text">研究到交易的链路完整闭环：数据采集与清洗、因子挖掘与评估、策略实验、PaperLab 多账户模拟盘并行观察、console 只读监控净值与持仓。实盘闸门 fail-closed，研究未达标时物理上开不了实盘。</p></div></div>
+    <section class="case-architecture" aria-labelledby="architecture-title">
+    <div class="case-heading"><div><p class="eyebrow">ENGINEERING</p><h2 id="architecture-title">量化研究与模拟交易架构</h2></div><a class="text-link" href="https://hush7.online/work/a-share.html" target="_blank" rel="noopener noreferrer">项目内部文档 <span class="direction-icon direction-diagonal" aria-hidden="true"></span></a></div>
+    <p class="case-description">数据、研究、模拟、监控四层分离，每层有独立验证。</p>
+    <ol class="architecture-steps"><li><h3>数据管道</h3><p>行情与财务数据采集、清洗、PIT 对齐，杜绝未来数据。</p></li><li><h3>因子与策略研究</h3><p>因子挖掘、错题本沉淀、策略注册与真值链验证。</p></li><li><h3>PaperLab 模拟盘</h3><p>多账户并行模拟，真实成本与滑点口径结算。</p></li><li><h3>Console 观察哨</h3><p>只读监控净值、持仓、收益归因与系统健康。</p></li></ol>
+  </section>
     
-    
-    <section class="detail-highlights"><div class="section-heading"><h2>项目亮点</h2></div><div class="highlight-grid"><div><h3>数据与策略研究</h3><p>将数据处理、策略实验与模拟盘组织为相互衔接的研究流程。</p></div></div></section>
+    <section class="detail-highlights"><div class="section-heading"><h2>项目亮点</h2></div><div class="highlight-grid"><div><h3>防自欺工程</h3><p>PIT 回归测试、因子错题本、策略真值链验证——每个结论都要有可复现的证据链。</p></div><div><h3>模拟盘体系</h3><p>多账户并行模拟（不同资金档与策略组合），净值曲线、持仓与收益归因在 console 统一观察。</p></div><div><h3>生产准入铁律</h3><p>新模块必须实验证明提升净收益或风险调整收益才进生产；不新增未经验证的 ML selector 与 Regime 引擎。</p></div><div><h3>自动化运维</h3><p>定时数据更新、因子复核、模拟盘结算与健康检查全自动运行，异常推送告警。</p></div></div></section>
     
     <a class="next-project" href="../work/qlib.html"><div><p class="eyebrow">下一个项目</p><h2>Qlib / Strategy Cards</h2></div><span class="round-arrow" aria-hidden="true"><span class="direction-icon direction-diagonal" aria-hidden="true"></span></span></a></article></main>
   <footer class="footer"><div class="container footer-inner">
