@@ -8,7 +8,7 @@
   "format": "engineering",
   "release": "public",
   "status": "开源项目",
-  "tagline": "行业方案的可运行实现：知识库问答、尺码推荐、销售线索助手。",
+  "tagline": "行业方案的可运行实现：在线试用、开源代码、Agent Skill 三种用法。",
   "description": "把汽车与电商 AI 落地方案里可执行的部分抽成开源模块：rag-qa 企业知识库问答、size-recommend 尺码杯型推荐、lead-assistant 销售线索助手。核心模块+场景配方+接入适配三层结构，每个模块带演示数据、零配置可跑，同时打包为 Agent Skill，n8n 为可选接入。",
   "role": "架构设计 · 模块开发 · 开源维护",
   "tags": [
@@ -31,5 +31,6 @@
       "接入解耦",
       "核心能力与客户系统之间隔适配层：REST/CSV/Webhook/n8n 可选。"
     ]
-  ]
+  ],
+  "homepage": "https://hush7.online/kit/"
 }
