@@ -3,83 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>电商 AI 运营落地实施方案 — Hush</title>
-<meta name="description" content="面向电商商家的 AI 落地全案：智能客服、商品内容生产、评论与售后处理、运营数据助手。">
+<title>女装电商 AI 运营落地实施方案 — Hush</title>
+<meta name="description" content="面向女装电商品牌的 AI 落地全案：智能客服、尺码推荐、内容生产、差评预警与运营数据助手。">
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fbfbfc;color:#14181f;margin:0;padding:56px 20px}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:38px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.25}
-.sub{color:#5c6675;margin:0 0 36px;line-height:1.8}
-.eyebrow{letter-spacing:.18em;font-size:12px;color:#8a94a6;font-weight:600;margin:0 0 10px}
-.sec{background:#fff;border:1px solid #e6e9ee;border-radius:20px;padding:32px;margin:0 0 20px}
-.sec h2{font-size:23px;margin:0 0 14px;letter-spacing:-.01em}
-.sec p{color:#454f5e;line-height:1.85}
-.sec b{color:#14181f}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eef1f5;color:#454f5e;line-height:1.6}
-th{color:#14181f;font-weight:600}
-.flow{color:#0b63e5;font-weight:600;font-size:14px;line-height:2}
-.back{color:#0b63e5;text-decoration:none;font-size:14px;font-weight:600}
-.note{background:#eaf2fe;border-radius:14px;padding:18px 22px;color:#274b7a;line-height:1.8;font-size:14px}
+:root{--rose:#c2255c;--rose-dark:#a61e4d;--ink:#1c1418;--mut:#6d5a63;--line:#f1e3e9;--bg:#fdf8fa;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+.top{position:sticky;top:0;background:rgba(253,248,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.top-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap}
+.top b{color:var(--rose)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px}
+.top a:hover{color:var(--rose)}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 20px 72px}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:var(--rose);font-weight:700;margin:0 0 12px}
+h1{font-size:42px;letter-spacing:-.02em;line-height:1.22;margin:0 0 14px}
+h1 .hl{color:var(--rose)}
+.sub{color:var(--mut);line-height:1.85;font-size:16px;max-width:760px;margin:0 0 26px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.tag{background:#fdeef4;color:var(--rose-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 40px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.metric strong{display:block;font-size:30px;color:var(--rose);letter-spacing:-.02em}
+.metric span{color:var(--mut);font-size:13px;line-height:1.6}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin:0 0 22px}
+.sec h2{font-size:25px;margin:0 0 6px;letter-spacing:-.01em}
+.sec .lede{color:var(--mut);line-height:1.85;margin:0 0 20px}
+.sec p{color:#4a3a42;line-height:1.85}
+.sec b{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{background:#fdf3f7;border-radius:16px;padding:20px}
+.cell h3{font-size:15px;margin:0 0 8px;color:var(--rose-dark)}
+.cell p{font-size:14px;margin:0;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);color:#4a3a42;line-height:1.6}
+th{color:var(--ink)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.hi{background:#fdeef4;color:var(--rose-dark)}.mid{background:#fff4e0;color:#9a6a00}.lo{background:#e8f6ee;color:#1e7a46}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.step{background:#fdeef4;color:var(--rose-dark);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.arr{color:#d8b7c4}
+.chat{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chat-head{background:var(--rose);color:#fff;padding:14px 20px;font-weight:700}
+.chat-body{padding:20px;background:#fffafc;min-height:260px}
+.msg{max-width:78%;padding:11px 15px;border-radius:16px;margin:0 0 12px;line-height:1.7;font-size:14px}
+.me{background:#f1e3e9;margin-left:auto;border-bottom-right-radius:4px}
+.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.src{display:block;margin-top:8px;font-size:12px;color:var(--rose)}
+.chat-btns{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line);background:#fff}
+.chat-btns button{border:1px solid var(--rose);color:var(--rose-dark);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.chat-btns button:hover{background:#fdeef4}
+.note{background:#fdeef4;border-radius:14px;padding:18px 22px;color:#7a2b47;line-height:1.8;font-size:14px}
+.back{color:var(--rose);text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}h1{font-size:32px}}
 </style>
 </head>
 <body>
+<div class="top"><div class="top-in"><b>女装电商 AI 方案</b><a href="#profile">店铺画像</a><a href="#matrix">场景矩阵</a><a href="#scenes">核心场景</a><a href="#demo">在线演示</a><a href="#arch">技术架构</a><a href="#roadmap">实施节奏</a><a href="#risk">风险与安全</a></div></div>
 <div class="wrap">
 <p><a class="back" href="/projects.html?format=case">← 方案与案例</a></p>
-<p class="eyebrow">AI DELIVERY PROPOSAL · 电商商家</p>
-<h1>电商 AI 运营落地实施方案</h1>
-<p class="sub">不做「上一个聊天机器人」的面子工程。把 AI 嵌入客服、内容、售后与运营四个高频环节，每个场景先定基线、再试点、按数据决定推广，所有写操作保留人工确认。</p>
+<p class="eyebrow">AI DELIVERY PROPOSAL · 女装电商品牌</p>
+<h1>女装电商 AI 运营<br><span class="hl">落地实施方案</span></h1>
+<p class="sub">女装是电商里 AI 切入价值最高的类目之一：尺码咨询占客服量三成、退货率长期高企、上新节奏快到内容团队追不上。本方案把 AI 嵌入客服、内容、售后与运营四个环节，先定基线、单店试点、按数据推广。</p>
+<div class="tags"><span class="tag">智能客服</span><span class="tag">尺码推荐</span><span class="tag">内容生产</span><span class="tag">差评预警</span><span class="tag">数据助手</span><span class="tag">含交互演示</span></div>
 
-<div class="sec">
-<h2>01 · 要解决的问题</h2>
-<p>客服重复问题占大头（尺码、发货、退换货），大促期间响应慢、流失高；商品标题、详情页、短视频脚本产能跟不上上新节奏；差评与售后工单处理依赖个人经验，口径不一；运营每天在各平台后台重复查数、拼报表。</p>
-<p><b>建设原则：</b>业务系统提供权威数据，AI 负责理解、整理、生成与受控执行；先高频、低风险、易衡量的场景试点；先验证价值，再增加自动化程度。</p>
+<div class="metrics">
+<div class="metric"><strong>32%</strong><span>客服咨询为尺码/版型问题</span></div>
+<div class="metric"><strong>25–35%</strong><span>女装类目典型退货率</span></div>
+<div class="metric"><strong>2–3×</strong><span>大促期间咨询量峰值倍数</span></div>
+<div class="metric"><strong>7 天</strong><span>新款上架到内容齐备的典型周期</span></div>
 </div>
 
-<div class="sec">
+<div class="sec" id="profile">
+<h2>01 · 店铺画像与痛点</h2>
+<p class="lede">以一家月销千万级、多平台经营（天猫/抖音/小红书）的女装品牌为对象：SKU 数千、上新以周计、客服团队十余人、大促靠临时外包。</p>
+<div class="grid3">
+<div class="cell"><h3>客服被重复问题淹没</h3><p>尺码怎么选、面料透不透、什么时候发货、退换货怎么走——同类问题反复答，高峰期响应慢直接丢单。</p></div>
+<div class="cell"><h3>退货率压利润</h3><p>尺码不合是退货第一大原因。售前尺码推荐不准，一单退货吃掉两单利润，还拉低店铺权重。</p></div>
+<div class="cell"><h3>内容产能追不上上新</h3><p>每款要标题、详情页、种草笔记、直播话术，内容团队排期以周计，新款黄金期被文案拖住。</p></div>
+<div class="cell"><h3>差评发现太晚</h3><p>质量/色差类差评靠人工巡店发现，等看到时已经挂了半天，影响转化与平台评分。</p></div>
+<div class="cell"><h3>运营天天拼报表</h3><p>各平台后台来回查数、拼 Excel，日报周报占运营三成时间，异常波动发现滞后。</p></div>
+<div class="cell"><h3>口径不统一</h3><p>同一问题不同客服答法不同，承诺不一致引发纠纷；新人培训周期长，大促外包质量不可控。</p></div>
+</div>
+</div>
+
+<div class="sec" id="matrix">
 <h2>02 · 场景优先级矩阵</h2>
+<p class="lede">按业务价值、实施难度、数据依赖与风险排序。先做高频、低风险、易衡量的，写操作类场景最后上且全程人工确认。</p>
 <table>
-<tr><th>场景</th><th>业务价值</th><th>实施难度</th><th>风险</th><th>推荐阶段</th></tr>
-<tr><td>智能客服（商品/订单/售后问答）</td><td>高</td><td>低</td><td>低</td><td>阶段一 PoC 首选</td></tr>
-<tr><td>商品内容生产（标题/详情/脚本）</td><td>高</td><td>低</td><td>中</td><td>阶段一 PoC 首选</td></tr>
-<tr><td>评论分析与差评预警</td><td>中</td><td>低</td><td>低</td><td>阶段二</td></tr>
-<tr><td>售后工单辅助（分类/话术/进度）</td><td>高</td><td>中</td><td>中</td><td>阶段二</td></tr>
-<tr><td>运营数据助手（自然语言查数）</td><td>中</td><td>中</td><td>中</td><td>阶段三</td></tr>
-<tr><td>私域客户跟进助手</td><td>高</td><td>高</td><td>高</td><td>阶段三（先只读后写入）</td></tr>
+<tr><th>场景</th><th>价值</th><th>难度</th><th>风险</th><th>阶段</th></tr>
+<tr><td>智能客服（尺码/面料/物流/售后问答）</td><td><span class="pill hi">高</span></td><td><span class="pill lo">低</span></td><td><span class="pill lo">低</span></td><td>PoC 首选</td></tr>
+<tr><td>商品内容生产（标题/详情/笔记/话术）</td><td><span class="pill hi">高</span></td><td><span class="pill lo">低</span></td><td><span class="pill mid">中</span></td><td>PoC 首选</td></tr>
+<tr><td>评论分析与差评预警</td><td><span class="pill mid">中</span></td><td><span class="pill lo">低</span></td><td><span class="pill lo">低</span></td><td>阶段二</td></tr>
+<tr><td>售后工单辅助（分类/话术/进度）</td><td><span class="pill hi">高</span></td><td><span class="pill mid">中</span></td><td><span class="pill mid">中</span></td><td>阶段二</td></tr>
+<tr><td>运营数据助手（自然语言查数）</td><td><span class="pill mid">中</span></td><td><span class="pill mid">中</span></td><td><span class="pill mid">中</span></td><td>阶段三</td></tr>
+<tr><td>私域客户跟进（企微）</td><td><span class="pill hi">高</span></td><td><span class="pill hi">高</span></td><td><span class="pill hi">高</span></td><td>阶段三 · 先只读</td></tr>
 </table>
 </div>
 
-<div class="sec">
+<div class="sec" id="scenes">
 <h2>03 · 核心场景方案</h2>
-<p><b>智能客服：</b>商品库、售后政策、物流规则进知识库，回答带引用来源；订单状态、库存、优惠券通过工具调用实时查询；答不上来或涉及退款金额自动转人工，并沉淀未答问题清单反哺知识库。</p>
-<p class="flow">客户提问 → 意图识别 → 知识检索/工具查询 → 带引用回答 → 低置信度转人工</p>
-<p><b>商品内容生产：</b>以商品参数与卖点库为事实源，批量生成标题、详情页文案、短视频脚本与直播话术；品牌词、违禁词、价格信息走规则校验，人工只做终审。同一商品多平台风格一键适配。</p>
-<p><b>评论与售后：</b>评论自动分类（质量/物流/服务/预期差），差评实时预警并生成回复建议；售后工单自动打标、推荐处理话术，退款类操作一律人工确认。</p>
-<p><b>运营数据助手：</b>自然语言问数（「昨天哪个 SKU 转化掉了」），AI 生成查询并解释口径，报表自动推送到工作群，替代每日手工拼表。</p>
+<p><b>智能客服 + 尺码推荐。</b>商品参数、尺码表、面料说明、售后政策进知识库，回答带引用来源；客户报身高体重，AI 结合版型数据（修身/宽松、弹性、退货尺码分布）给出推荐并说明理由。订单状态、库存、优惠券走工具实时查询，禁止编造。低置信度或涉及退款金额自动转人工，未答问题沉淀反哺知识库。</p>
+<div class="flow"><span class="step">客户提问</span><span class="arr">→</span><span class="step">意图识别</span><span class="arr">→</span><span class="step">知识检索 / 工具查询</span><span class="arr">→</span><span class="step">带引用回答</span><span class="arr">→</span><span class="step">低置信度转人工</span></div>
+<p><b>商品内容生产。</b>以商品参数与卖点库为唯一事实源，批量生成标题、详情页文案、小红书笔记、直播话术；违禁词、品牌规范、价格信息走规则校验，人工只做终审。新款上架当天内容齐备，多平台风格一键适配。</p>
+<p><b>评论与售后。</b>评论自动分类（尺码/色差/质量/物流/服务），差评实时预警并生成回复建议；售后工单自动打标、推荐话术，退款类操作一律人工确认。</p>
+<p><b>运营数据助手。</b>自然语言问数——「昨天哪款连衣裙转化掉了」「退货原因里尺码占多少」——AI 生成查询并解释口径，日报自动推送工作群。</p>
 </div>
 
-<div class="sec">
-<h2>04 · 技术架构</h2>
-<p class="flow">渠道层（淘宝/京东/拼多多/抖音/企微）→ Agent 编排层 → 知识库（RAG）+ 工具层（订单/库存/工单 API）→ 模型网关（多模型路由与 fallback）</p>
-<p>模型网关统一管理多家模型渠道与密钥，按场景选模型：客服用快模型保响应，内容生产用强模型保质量；单渠道故障自动切换，业务无感知。全链路日志与审计，回答可追溯到知识来源。</p>
+<div class="sec" id="demo">
+<h2>04 · 在线演示：智能客服</h2>
+<p class="lede">点下面的问题，看客服如何回答。演示为前端本地实现，正式接入时对接店铺知识库、订单与库存系统。</p>
+<div class="chat">
+<div class="chat-head">店铺智能客服 · 在线</div>
+<div class="chat-body" id="chatBody">
+<div class="msg bot">您好，我是店铺智能客服。可以问我尺码、面料、发货和退换货问题，答不上来的会为您转人工。</div>
+</div>
+<div class="chat-btns">
+<button onclick="ask(0)">我 165cm 55kg，这条连衣裙穿什么码？</button>
+<button onclick="ask(1)">面料透不透？需要穿打底吗？</button>
+<button onclick="ask(2)">下单后多久发货？能改地址吗？</button>
+<button onclick="ask(3)">这件衣服能便宜点吗？</button>
+</div>
+</div>
 </div>
 
-<div class="sec">
-<h2>05 · 实施节奏与验收</h2>
+<div class="sec" id="arch">
+<h2>05 · 技术架构</h2>
+<div class="flow"><span class="step">渠道层（天猫/抖音/小红书/企微）</span><span class="arr">→</span><span class="step">Agent 编排</span><span class="arr">→</span><span class="step">知识库 RAG</span><span class="arr">+</span><span class="step">工具层（订单/库存/工单）</span><span class="arr">→</span><span class="step">模型网关</span></div>
+<p>模型网关统一管理多家模型渠道：客服用快模型保响应速度，内容生产用强模型保质量，单渠道故障自动切换、业务无感知。全链路日志审计，每条回答可追溯到知识来源与提示词版本；知识库更新走版本管理，改错可回滚。</p>
+<div class="grid2">
+<div class="cell"><h3>数据层</h3><p>商品库、尺码与退货分布、售后政策、话术库结构化入库；价格库存只走实时接口，不进知识库防过期。</p></div>
+<div class="cell"><h3>治理层</h3><p>违禁词与品牌规范校验、敏感承诺拦截、人工确认闸门、未答问题清单与周度复盘。</p></div>
+</div>
+</div>
+
+<div class="sec" id="roadmap">
+<h2>06 · 实施节奏与验收</h2>
 <table>
-<tr><th>阶段</th><th>内容</th><th>验收门槛</th></tr>
-<tr><td>阶段一 · PoC（2–3 周）</td><td>智能客服 + 内容生产，单店试点</td><td>客服自动解决率、响应时长、内容采纳率达基线目标</td></tr>
-<tr><td>阶段二 · 扩围（4–6 周）</td><td>评论预警、售后辅助，多店推广</td><td>差评响应时长、工单处理时长下降可量化</td></tr>
-<tr><td>阶段三 · 深化</td><td>数据助手、私域跟进（先只读）</td><td>写操作全量人工确认与审计，零资损事故</td></tr>
+<tr><th>阶段</th><th>内容</th><th>验收门槛（对基线）</th></tr>
+<tr><td>PoC · 2–3 周</td><td>智能客服 + 内容生产，单店试点，先采基线数据</td><td>客服自动解决率 ≥60%，首响 &lt;10 秒；内容采纳率 ≥70%</td></tr>
+<tr><td>扩围 · 4–6 周</td><td>差评预警、售后辅助，多平台推广</td><td>差评响应 &lt;1 小时；尺码类退货率下降可量化</td></tr>
+<tr><td>深化</td><td>数据助手、私域跟进（先只读后写入）</td><td>写操作全量人工确认与审计，零资损</td></tr>
 </table>
-<p>每阶段设进入条件与退出标准，不达标不扩围；所有效果以试点前基线数据对比，不用「感觉变好了」验收。</p>
+<p>每阶段设进入条件与退出标准，不达标不扩围；效果以试点前基线对比验收，不用「感觉变好了」。</p>
 </div>
 
-<div class="sec">
-<h2>06 · 风险与安全</h2>
-<p>价格、库存、退款等敏感信息只走工具实时查询，禁止模型编造；对外话术过违禁词与品牌规范校验；客户数据最小化采集、脱敏存储；模型输出全量留痕，问题可回溯到具体知识条目与提示词版本。</p>
-<div class="note">方案说明：本方案基于电商行业通用业务场景设计，实际平台接口、店铺系统与数据情况以项目调研确认为准。</div>
+<div class="sec" id="risk">
+<h2>07 · 风险与安全</h2>
+<p>价格、库存、退款等敏感信息只走工具实时查询，禁止模型生成；对外话术过违禁词与平台规则校验；客户数据最小化采集、脱敏存储；大促前做容量压测与降级预案（模型限流时自动切备用渠道，极端情况回退纯人工并保留排队提示）。</p>
+<div class="note">方案说明：本方案基于女装电商行业通用业务场景设计，店铺画像与指标为行业典型量级，实际平台接口、店铺系统与数据情况以项目调研确认为准。</div>
 </div>
 </div>
+<script>
+var QA=[
+ {q:"我 165cm 55kg，这条连衣裙穿什么码？",a:"推荐您选 M 码。这款是修身版型、面料微弹，165cm/55kg 的客户里选 M 的退货率最低（约 9%），选 S 的偏紧退货明显更多。如果您喜欢宽松一点的穿着感，也可以选 L。",s:"来源：商品尺码表 · 近 90 天退货尺码分布"},
+ {q:"面料透不透？需要穿打底吗？",a:"这款是双层雪纺+内衬设计，浅色款在强光下轻微透，日常穿着不需要打底；如果介意，可以搭配肤色内衣。面料成分：聚酯纤维 100%，不支持机洗，建议手洗或干洗。",s:"来源：商品详情 · 面料说明"},
+ {q:"下单后多久发货？能改地址吗？",a:"现货款 48 小时内发货，预售款以页面标注为准。订单未发货前可以改地址，您把新地址发我，我帮您提交修改；已发货的需要联系快递拦截，我可以为您转人工处理。",s:"来源：店铺发货规则 · 订单状态实时查询"},
+ {q:"这件衣服能便宜点吗？",a:"价格与优惠活动我这边没有调整权限，为您转接人工客服确认当前活动。转接前提醒您：店铺会员有专属券，结算页可以先看一下是否已自动抵扣。",s:"已触发转人工：价格承诺类问题"}
+];
+function ask(i){
+ var b=document.getElementById('chatBody');
+ var m=document.createElement('div');m.className='msg me';m.textContent=QA[i].q;b.appendChild(m);
+ setTimeout(function(){
+  var r=document.createElement('div');r.className='msg bot';
+  r.innerHTML=QA[i].a+'<span class="src">'+QA[i].s+'</span>';
+  b.appendChild(r);r.scrollIntoView({behavior:'smooth',block:'nearest'});
+ },450);
+}
+</script>
 </body>
 </html>
