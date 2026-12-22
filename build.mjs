@@ -147,6 +147,19 @@ function homePage() {
       <nav class="showcase-nav" aria-label="精选作品方向">${showcases.map(group => `<a href="#showcase-${group.id}">${escape(group.name)} ${down}</a>`).join('')}</nav>
       ${showcases.map(group => `<section class="showcase-group" id="showcase-${group.id}"><div class="showcase-heading"><h3>${escape(group.name)}</h3><p>${escape(group.description)}</p></div><div class="feature-grid${group.projects.length > 2 ? ' feature-grid-three' : ''}">${group.projects.map(id => featureCard(find(id))).join('')}</div>${group.projects.map(id => engineeringGallery(find(id))).join('')}</section>`).join('')}
     </section>` : ''}
+    <section class="container section cases" id="cases"><div class="section-heading"><div><p class="eyebrow">SOLUTIONS & CASES</p><h2>方案与案例<span class="heading-dot">.</span></h2></div><a class="text-link" href="case/index.html">全部案例 ${right}</a></div>
+      <div class="showcase-grid">
+        <article class="feature-card feature-text-card"><a class="feature-link" href="case/auto-ai-delivery.html" aria-label="查看汽车集团 AI 落地实施方案">
+          <div class="feature-meta"><div><div class="project-kicker">行业方案 <span>·</span> 汽车</div>
+          <h4>汽车集团 AI 数字化落地实施方案</h4><p>销售、售后、客服与内部流程的 AI 化路径、系统架构与实施节奏。</p></div><span class="round-arrow" aria-hidden="true">${right}</span></div>
+          <div class="feature-card-body"><p>面向汽车经销商集团的 AI 落地全案：从业务场景拆解到系统选型、数据治理与风险控制，给出可执行的分阶段实施计划。</p></div></a>
+          <div class="feature-actions"><a href="case/auto-ai-delivery.html">阅读方案 ${right}</a></div></article>
+        <article class="feature-card feature-text-card"><a class="feature-link" href="case/automation.html" aria-label="查看流程自动化案例">
+          <div class="feature-meta"><div><div class="project-kicker">流程自动化 <span>·</span> 生产案例</div>
+          <h4>三条零人工运行的自动化管线</h4><p>模型数据、LLM 网关运维、量化定时链，无人值守长期运行。</p></div><span class="round-arrow" aria-hidden="true">${right}</span></div>
+          <div class="feature-card-body"><p>原来靠人盯的重复流程自动化后在生产环境零人工运行：有校验、有兜底、有告警，含上游封号当天自动切换的真实事件。</p></div></a>
+          <div class="feature-actions"><a href="case/automation.html">阅读案例 ${right}</a></div></article>
+      </div></section>
     <section class="container section archive-preview"><div class="section-heading"><div><p class="eyebrow">PROJECT INDEX</p><h2>按作品形态浏览<span class="heading-dot">.</span></h2></div><a class="text-link" href="projects.html">全部作品 ${right}</a></div>
     <div class="category-list">${populatedFormats.map(format=>`<a class="category-row" href="projects.html?format=${format.id}"><div><h3>${format.name}</h3><span>${format.description}</span></div><span class="category-count">${projects.filter(p=>p.format===format.id).length} 项</span><span class="round-arrow" aria-hidden="true">${right}</span></a>`).join('')}${projects.some(project=>project.release==='unpublished') ? `<a class="category-row" href="projects.html?release=unpublished"><div><h3>开发中与未发布</h3><span>开发记录、产品截图与功能演示</span></div><span class="category-count">${projects.filter(p=>p.release==='unpublished').length} 项</span><span class="round-arrow" aria-hidden="true">${right}</span></a>` : ''}</div></section>
     <section class="container section about" id="about"><div><p class="eyebrow">ABOUT ME</p><h2>持续构建，<br>持续迭代。</h2></div><div><p class="about-lead">我是 Hush，一名在${escape(site.location)}的独立开发者。</p><p>我开发面向用户的 AI 应用、模型选型与评测工具，也在探索 Agent 任务调度、工程工作流、数据治理与自动化运维。日常工作涉及产品交互、前后端开发、数据处理以及服务部署。</p><p>从个人研究和原型实验，到实际运行的线上产品，我关注如何把 AI 能力融入稳定、易用且能够持续维护的软件系统。</p><div class="about-links">${external(site.github,'GitHub','text-link')}<a class="text-link" href="contact.html">联系方式 ${arrow}</a></div></div></section>
