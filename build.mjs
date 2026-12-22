@@ -154,6 +154,11 @@ function homePage() {
           <h4>汽车集团 AI 数字化落地实施方案</h4><p>销售、售后、客服与内部流程的 AI 化路径、系统架构与实施节奏。</p></div><span class="round-arrow" aria-hidden="true">${right}</span></div>
           <div class="feature-card-body"><p>面向汽车经销商集团的 AI 落地全案：从业务场景拆解到系统选型、数据治理与风险控制，给出可执行的分阶段实施计划。</p></div></a>
           <div class="feature-actions"><a href="case/auto-ai-delivery.html">阅读方案 ${right}</a></div></article>
+        <article class="feature-card feature-text-card"><a class="feature-link" href="case/ecommerce-ai.html" aria-label="查看女性内衣电商 AI 落地实施方案">
+          <div class="feature-meta"><div><div class="project-kicker">行业方案 <span>·</span> 电商</div>
+          <h4>女性内衣电商 AI 运营落地实施方案</h4><p>尺码杯型咨询、退货率、直播内容产能——内衣类目三大痛点的 AI 落地方案。</p></div><span class="round-arrow" aria-hidden="true">${right}</span></div>
+          <div class="feature-card-body"><p>抖音为主阵地、拼多多淘宝同步：智能客服与尺码推荐、直播短视频内容生产、差评预警，含可交互客服演示。</p></div></a>
+          <div class="feature-actions"><a href="case/ecommerce-ai.html">阅读方案 ${right}</a></div></article>
         <article class="feature-card feature-text-card"><a class="feature-link" href="case/automation.html" aria-label="查看流程自动化案例">
           <div class="feature-meta"><div><div class="project-kicker">流程自动化 <span>·</span> 生产案例</div>
           <h4>三条零人工运行的自动化管线</h4><p>模型数据、LLM 网关运维、量化定时链，无人值守长期运行。</p></div><span class="round-arrow" aria-hidden="true">${right}</span></div>
