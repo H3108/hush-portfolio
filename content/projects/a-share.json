@@ -70,8 +70,8 @@
   },
   "screenshots": [
     {
-      "file": "quant-console.webp",
-      "caption": "量化 console 总览：PaperLab、待决策与机器状态"
+      "file": "quant-admin.webp",
+      "caption": "量化前哨管理后台：项目总览、健康快照与待决事项"
     },
     {
       "file": "quant-paperlab.webp",
