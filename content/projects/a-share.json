@@ -67,5 +67,15 @@
       "项目内部文档",
       "https://hush7.online/work/a-share.html"
     ]
-  }
+  },
+  "screenshots": [
+    {
+      "file": "quant-console.webp",
+      "caption": "量化 console 总览：PaperLab、待决策与机器状态"
+    },
+    {
+      "file": "quant-paperlab.webp",
+      "caption": "模拟盘与六闸门：策略生产准入检查"
+    }
+  ]
 }
