@@ -55,7 +55,7 @@ function miniProgramScan(project, root = '', buttonClass = '') {
 }
 
 function layout({ title, description, content, current = '', root = '' }) {
-  const nav = [['home','index.html','首页'], ['work','projects.html','全部作品'], ['case','case/index.html','方案与案例'], ['about','index.html#about','关于我']];
+  const nav = [['home','index.html','首页'], ['work','projects.html','全部作品'], ['about','index.html#about','关于我']];
   return `<!doctype html>
 ${generatedMarker}
 <html lang="zh-CN">

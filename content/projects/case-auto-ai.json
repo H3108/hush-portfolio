@@ -1,0 +1,29 @@
+{
+  "id": "case-auto-ai",
+  "visibility": "published",
+  "order": 20,
+  "name": "汽车集团 AI 落地实施方案",
+  "alias": "行业方案",
+  "category": "product",
+  "format": "case",
+  "release": "public",
+  "status": "实施方案",
+  "tagline": "销售、售后、客服与内部流程的 AI 化路径与实施节奏。",
+  "description": "面向汽车经销商集团的 AI 数字化落地全案：业务场景拆解、系统架构、数据治理、分阶段实施计划与风险控制。",
+  "role": "方案设计 · 架构规划",
+  "tags": [
+    "行业方案",
+    "AI 落地",
+    "数字化转型"
+  ],
+  "tone": "blue",
+  "homepage": "https://hush7.online/case/auto-ai-delivery",
+  "screenshots": [],
+  "updated": "2026-12-22",
+  "highlights": [
+    [
+      "全案设计",
+      "从场景拆解到系统选型、实施节奏与风险控制的完整方案。"
+    ]
+  ]
+}

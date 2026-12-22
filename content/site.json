@@ -54,6 +54,11 @@
       "id": "engineering",
       "name": "系统与研究",
       "description": "Agent、基础设施、开发工具与技术研究"
+    },
+    {
+      "id": "case",
+      "name": "方案与案例",
+      "description": "行业实施方案与流程自动化交付案例"
     }
   ],
   "releases": [
