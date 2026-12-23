@@ -35,5 +35,9 @@
       "真实故障事件",
       "上游封号当天自动切换 fallback，含故障演练演示。"
     ]
-  ]
+  ],
+  "featured": {
+    "group": "cases",
+    "order": 30
+  }
 }

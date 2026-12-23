@@ -94,6 +94,11 @@
       "id": "infrastructure",
       "name": "AI 基础设施",
       "description": "模型选型、评测与数据治理。"
+    },
+    {
+      "id": "cases",
+      "name": "方案与案例",
+      "description": "行业实施方案与零人工运行的自动化交付案例。"
     }
   ]
 }
