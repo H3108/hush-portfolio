@@ -3,6 +3,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { site, categories, formats, releases, projects, showcases } from './content.mjs';
 import { mediaFiles, root } from './lib/catalog.mjs';
 
+const cssVersion = Date.now().toString(36);
 const arrow = '<span class="direction-icon direction-diagonal" aria-hidden="true"></span>';
 const down = '<span class="direction-icon direction-down" aria-hidden="true"></span>';
 const right = '<span class="direction-icon" aria-hidden="true"></span>';
@@ -68,7 +69,7 @@ ${generatedMarker}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
-  <link rel="stylesheet" href="${root}css/style.css">
+  <link rel="stylesheet" href="${root}css/style.css?v=${cssVersion}">
 </head>
 <body>
   <a class="skip" href="#main">跳至内容</a>
