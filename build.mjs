@@ -86,7 +86,7 @@ ${generatedMarker}
     <span>© ${new Date().getFullYear()} Hush · ${escape(site.location)}</span>
     <div><a href="mailto:${site.email}">Email ${arrow}</a>${external(site.github, 'GitHub')}</div>
   </div></footer>
-  <script src="${root}js/main.js" defer></script>
+  <script src="${root}js/main.js?v=${cssVersion}" defer></script>
 </body>
 </html>`;
 }
