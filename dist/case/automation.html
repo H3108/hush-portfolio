@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);margin:0}
 .top{position:sticky;top:0;background:rgba(251,251,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.top-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap}
+.top-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .top b{color:var(--blue)}
 .top a{color:var(--mut);text-decoration:none;font-size:14px}
 .top a:hover{color:var(--blue)}
@@ -51,6 +51,7 @@ th{color:var(--ink)}
 .ok{color:#1e7a46}.bad{color:#c2255c}.warn{color:#9a6a00}
 .back{color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
 @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}h1{font-size:32px}}
+.top-in::-webkit-scrollbar{display:none}[id]{scroll-margin-top:76px}
 </style>
 </head>
 <body>
