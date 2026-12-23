@@ -184,7 +184,7 @@ function archiveRow(project) {
       <div class="archive-meta"><span>${escape(platformText(project))}</span>${status(project)}</div>
       <a class="archive-title" href="${projectHref(project)}"><h2>${escape(project.name)}</h2>${right}</a>
       <p>${escape(project.description)}</p>
-      ${!media && project.highlights?.length ? `<div class="archive-card-notes">${project.highlights.slice(0, 2).map(([title, detail])=>`<div><strong>${escape(title)}</strong><p>${escape(detail)}</p></div>`).join('')}</div>` : ''}
+      ${project.highlights?.length ? `<div class="archive-card-notes">${project.highlights.slice(0, 2).map(([title, detail])=>`<div><strong>${escape(title)}</strong><p>${escape(detail)}</p></div>`).join('')}</div>` : ''}
       <div class="tags">${project.tags.map(tag => `<span>${escape(tag)}</span>`).join('')}</div>
     </div>
     <div class="archive-actions">${project.updated ? `<time class="archive-date" datetime="${project.updated}">${project.repository ? '源码更新' : '更新'} ${project.updated.replaceAll('-', '.')}</time>` : ''}<div class="archive-entry"><a class="text-link" href="${projectHref(project)}">项目详情 ${right}</a>${entry}</div></div>
