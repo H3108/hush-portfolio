@@ -489,3 +489,13 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 方案与案例卡片网格与间距 */
+.showcase-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.cases .feature-text-card { padding: 22px 22px 18px; }
+.cases .feature-meta { padding-bottom: 10px; }
+.cases .feature-meta h4 { font-size: clamp(20px,1.9vw,25px); line-height: 1.3; }
+.cases .feature-meta p { margin-top: 8px; }
+.cases .feature-card-body > p { line-height: 1.75; }
+.cases .feature-actions { margin-top: 14px; padding-top: 12px; }
+@media (max-width: 980px) { .showcase-grid { grid-template-columns: 1fr; gap: 16px; } }
