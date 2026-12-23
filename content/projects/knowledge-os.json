@@ -35,5 +35,9 @@
       "学习导向",
       "为吃透 RAG 原理而建：chunk 策略、向量维度、top-k 参数都可实验对比。"
     ]
-  ]
+  ],
+  "featured": {
+    "group": "product",
+    "order": 15
+  }
 }

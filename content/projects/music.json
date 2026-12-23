@@ -4,7 +4,7 @@
   "order": 10,
   "featured": {
     "group": "product",
-    "order": 10
+    "order": 30
   },
   "name": "AI Music Studio",
   "alias": "AI 音乐站",

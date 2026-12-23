@@ -36,5 +36,9 @@
       "核心能力与客户系统之间隔适配层：REST/CSV/Webhook/n8n 可选。"
     ]
   ],
-  "homepage": "https://hush7.online/kit/"
+  "homepage": "https://hush7.online/kit/",
+  "featured": {
+    "group": "product",
+    "order": 5
+  }
 }
