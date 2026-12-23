@@ -69,6 +69,7 @@ ${generatedMarker}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
+  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}css/style.css?v=${cssVersion}">
 </head>
 <body>
@@ -289,7 +290,7 @@ if (exporting) {
   const caseFiles = (await readdir(join(root, 'case')).catch(() => []))
     .filter(name => name.endsWith('.html')).map(name => `case/${name}`);
   const staticFiles = [...new Set([
-    'css/style.css', 'js/main.js', 'assets/geist.woff2', 'assets/geist-OFL.txt', ...caseFiles,
+    'css/style.css', 'js/main.js', 'assets/favicon.svg', 'assets/geist.woff2', 'assets/geist-OFL.txt', ...caseFiles,
     ...projects.flatMap(project => mediaFiles(project).map(file => `assets/${file}`)),
   ])];
   const manifestPath = join(output, '.export-manifest.json');
