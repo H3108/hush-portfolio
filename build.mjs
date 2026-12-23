@@ -95,7 +95,7 @@ function visual(project, root = '', detail = false) {
   const screenshots = project.screenshots || [];
   if (screenshots.length) {
     const mobile = project.format === 'app' || project.format === 'miniapp';
-    const shown = detail ? screenshots : screenshots.slice(0, 3);
+    const shown = detail ? screenshots : screenshots.slice(0, 1);
     const images = shown.map((screenshot, index) => {
       const caption = screenshot.caption || `${project.name} 界面 ${index + 1}`;
       const image = `<img src="${assetUrl(screenshot.file, root)}" alt="${escape(screenshot.alt || caption)}" loading="lazy">`;
