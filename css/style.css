@@ -505,3 +505,8 @@ img { display: block; max-width: 100%; }
 .feature-grid .feature-link { flex: 1; display: flex; flex-direction: column; }
 .feature-grid .media-gallery { margin-top: auto; }
 .feature-grid .feature-actions { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* 卡片文字区：标题两行定高、简介两行截断，消除参差留白 */
+.feature-grid .feature-meta { min-height: 0; }
+.feature-grid .feature-meta h4 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.feature-grid .feature-meta p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.2em; }
