@@ -18,7 +18,12 @@
   ],
   "tone": "blue",
   "homepage": "https://hush7.online/case/auto-ai-delivery",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "case-auto-ai.webp",
+      "caption": "汽车集团 AI 落地实施方案"
+    }
+  ],
   "updated": "2026-12-22",
   "highlights": [
     [

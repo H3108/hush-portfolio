@@ -19,7 +19,12 @@
   ],
   "tone": "teal",
   "homepage": "https://hush7.online/case/automation",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "case-automation.webp",
+      "caption": "流程自动化生产案例"
+    }
+  ],
   "updated": "2026-12-22",
   "highlights": [
     [

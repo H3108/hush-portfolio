@@ -20,7 +20,12 @@
   ],
   "tone": "blue",
   "repository": "https://github.com/H3108/hush-ai-delivery-kit",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "file": "ai-delivery-kit.webp",
+      "caption": "在线试用：模块图鉴与智能客服"
+    }
+  ],
   "updated": "2026-12-22",
   "highlights": [
     [
