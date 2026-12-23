@@ -499,3 +499,9 @@ img { display: block; max-width: 100%; }
 .cases .feature-card-body > p { line-height: 1.75; }
 .cases .feature-actions { margin-top: 14px; padding-top: 12px; }
 @media (max-width: 980px) { .showcase-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+/* 代表作卡片分区对齐：标题区等高、图片区等高、底部贴底 */
+.feature-grid .feature-meta { min-height: 148px; }
+.feature-grid .feature-link { flex: 1; display: flex; flex-direction: column; }
+.feature-grid .project-photo { margin-top: auto; }
+.feature-grid .feature-actions { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
