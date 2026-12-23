@@ -97,5 +97,11 @@
       "本地值守与扩展",
       "提供只读值守页面、CLI 和可插拔的事件源、Agent 及通知通道，核心运行时使用 Node.js 内置能力。"
     ]
+  ],
+  "screenshots": [
+    {
+      "file": "steward-architecture.webp",
+      "caption": "总体架构：事件驱动派活与人工授权"
+    }
   ]
 }

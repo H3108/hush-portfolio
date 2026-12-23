@@ -71,5 +71,11 @@
       "审计与策略",
       "通过策略检查和追加式审计记录跟踪文档及结构变更。"
     ]
+  ],
+  "screenshots": [
+    {
+      "file": "docops-agent-flow.webp",
+      "caption": "文档变更与审阅流程"
+    }
   ]
 }

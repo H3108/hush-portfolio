@@ -24,12 +24,14 @@
   "assets/projects/benchmark/benchmark-models.webp",
   "assets/projects/benchmark/benchmark-ranking.webp",
   "assets/projects/benchmark/benchmark-architecture.webp",
+  "assets/projects/hermes/hermes-flow.webp",
   "assets/projects/steward/steward-architecture.webp",
   "assets/projects/steward/steward-lifecycle.webp",
   "assets/projects/steward/steward-admission.webp",
   "assets/projects/new-api/gateway.webp",
   "assets/projects/new-api/gateway-models.webp",
   "assets/projects/new-api/gateway-ranking.webp",
+  "assets/projects/docops-agent/docops-agent-flow.webp",
   "assets/projects/a-share/quant-admin.webp",
   "assets/projects/a-share/quant-paperlab.webp"
 ]
